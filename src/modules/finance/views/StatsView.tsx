@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import { Bar, BarChart, CartesianGrid, Cell, Legend, Line, LineChart, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
-import { Card } from '../../../components/ui'
+import { Card, Empty } from '../../../components/ui'
 import { addMonthsToMonth, currentMonth } from '../../../core/dates'
 import { formatRM } from '../../../core/money'
 import { MonthPicker } from '../components'
 import { useCategories, useTransactionsInMonths } from '../hooks'
 import { compare, dailyCumulative, monthlyTrend, summarizeMonth } from '../logic'
+import { CategoryIcon } from '../categoryIcons'
 
 const rm = (v: unknown) => formatRM(Math.round(Number(v) * 100))
 
@@ -79,8 +80,8 @@ export function StatsView() {
             <ul className="list">
               {pie.map((d) => (
                 <li key={d.id} className="list-item">
-                  <span className="tx-icon" style={{ background: d.color + '33' }}>
-                    {d.icon}
+                  <span className="tx-icon" style={{ background: d.color + '26' }}>
+                    <CategoryIcon icon={d.icon} color={d.color} />
                   </span>
                   <span className="grow">{d.name}</span>
                   <span className="small muted">{Math.round((d.value * 100 * 100) / s.expense)}%</span>
@@ -90,7 +91,7 @@ export function StatsView() {
             </ul>
           </>
         ) : (
-          <p className="empty">这个月没有支出</p>
+          <Empty>这个月没有支出</Empty>
         )}
       </Card>
       <Card title="近 6 个月趋势">
@@ -128,8 +129,8 @@ export function StatsView() {
           <ul className="list">
             {catIds.map((id) => (
               <li key={id} className="list-item">
-                <span className="grow">
-                  {cat.get(id)?.icon} {cat.get(id)?.name ?? '未知'}
+                <span className="grow row gap" style={{ alignItems: 'center' }}>
+                  <CategoryIcon icon={cat.get(id)?.icon} size={18} color={cat.get(id)?.color} /> {cat.get(id)?.name ?? '未知'}
                 </span>
                 <span className="small muted">上月 {formatRM(p.expenseByCategory[id] ?? 0)}</span>
                 <span className="tx-amount">{formatRM(s.expenseByCategory[id] ?? 0)}</span>

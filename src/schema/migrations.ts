@@ -4,6 +4,21 @@ import { FINANCE_BUDGET_VERSION, FINANCE_CATEGORY_VERSION, FINANCE_TRANSACTION_V
 import { TODO_PROJECT_VERSION, TODO_TASK_VERSION } from './todo'
 
 type RawDoc = Record<string, unknown>
+
+// ---- v1 → v2：换成暖调自然绿主题（2026-12） ----
+/** 旧的默认 emoji → 线条图标 key */
+const ICON_V2: Record<string, string> = {
+  '🍜': 'food', '☕': 'coffee', '🚌': 'transport', '🛍️': 'shopping', '🛍': 'shopping', '🎮': 'fun', '🧾': 'bills',
+  '📚': 'study', '📦': 'other', '💼': 'salary', '💵': 'cash', '✨': 'sparkle', '🏷️': 'tag', '🏠': 'home',
+}
+/** 旧的默认（鲜艳）颜色 → 大地色。只换没被改过的默认值。 */
+const COLOR_V2: Record<string, string> = {
+  '#f97316': '#d08a4e', '#0ea5e9': '#5f8a84', '#ec4899': '#b0697a', '#8b5cf6': '#8a76a0', '#64748b': '#7b7d63',
+  '#14b8a6': '#6f8f4e', '#a3a3a3': '#a39b85', '#10b981': '#5a8545', '#22c55e': '#9bb07f', '#84cc16': '#d9a53f',
+  '#eab308': '#d9a53f', '#ef4444': '#c2603c', '#6366f1': '#6f8aa6', '#3b82f6': '#6f8aa6', '#f59e0b': '#d9a53f',
+}
+const earthy = (c: unknown) => (typeof c === 'string' ? (COLOR_V2[c.toLowerCase()] ?? c) : c)
+const iconKey = (i: unknown) => (typeof i === 'string' ? (ICON_V2[i] ?? i) : i)
 /** 把 vN 的文档变成 vN+1 */
 type Migration = (doc: RawDoc) => RawDoc
 
@@ -20,10 +35,16 @@ interface CollectionSchema {
 export const SCHEMAS: Record<CollectionName, CollectionSchema> = {
   [COLLECTIONS.coreSettings]: { current: CORE_SETTINGS_VERSION, migrations: {} },
   [COLLECTIONS.financeTransactions]: { current: FINANCE_TRANSACTION_VERSION, migrations: {} },
-  [COLLECTIONS.financeCategories]: { current: FINANCE_CATEGORY_VERSION, migrations: {} },
+  [COLLECTIONS.financeCategories]: {
+    current: FINANCE_CATEGORY_VERSION,
+    migrations: { 1: (d) => ({ ...d, icon: iconKey(d.icon), color: earthy(d.color) }) },
+  },
   [COLLECTIONS.financeBudgets]: { current: FINANCE_BUDGET_VERSION, migrations: {} },
   [COLLECTIONS.todoTasks]: { current: TODO_TASK_VERSION, migrations: {} },
-  [COLLECTIONS.todoProjects]: { current: TODO_PROJECT_VERSION, migrations: {} },
+  [COLLECTIONS.todoProjects]: {
+    current: TODO_PROJECT_VERSION,
+    migrations: { 1: (d) => ({ ...d, color: earthy(d.color) }) },
+  },
 }
 
 export class SchemaTooNewError extends Error {}

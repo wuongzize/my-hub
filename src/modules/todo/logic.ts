@@ -3,7 +3,7 @@ import { addDays, addMonthsClamped, parseDate, todayStr, toDateStr } from '../..
 import type { NewDoc, Recurrence, Reminder, TodoTask } from '../../schema'
 
 export const PRIORITY_LABEL: Record<number, string> = { 1: 'P1 紧急', 2: 'P2 高', 3: 'P3 中', 4: '无' }
-export const PRIORITY_COLOR: Record<number, string> = { 1: '#dc2626', 2: '#f97316', 3: '#3b82f6', 4: 'transparent' }
+export const PRIORITY_COLOR: Record<number, string> = { 1: '#c2603c', 2: '#d9a53f', 3: '#6f8aa6', 4: 'transparent' }
 
 export const RECURRENCE_PRESETS: Record<Exclude<Recurrence['freq'], 'custom'>, Recurrence> = {
   daily: { freq: 'daily', interval: 1, unit: 'day' },

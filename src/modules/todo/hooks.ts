@@ -1,7 +1,7 @@
 import { limit, orderBy, where } from 'firebase/firestore'
 import { useEffect } from 'react'
 import { useUid } from '../../core/auth'
-import { createDoc, useCollection } from '../../core/db'
+import { seedDocs, useCollection } from '../../core/db'
 import { COLLECTIONS, type TodoProject, type TodoTask } from '../../schema'
 import { DEFAULT_PROJECTS } from './defaults'
 
@@ -13,7 +13,7 @@ export function useProjects() {
   const needsSeed = !state.loading && !state.fromCache && state.data.length === 0
   useEffect(() => {
     if (!needsSeed) return
-    for (const { id, ...p } of DEFAULT_PROJECTS) createDoc<TodoProject>(uid, C.todoProjects, p, id)
+    seedDocs<TodoProject>(uid, C.todoProjects, DEFAULT_PROJECTS)
   }, [needsSeed, uid])
   return { ...state, data: [...state.data].sort((a, b) => a.order - b.order) }
 }

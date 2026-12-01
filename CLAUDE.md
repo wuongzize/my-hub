@@ -39,7 +39,8 @@ src/
     migrations.ts       # SCHEMAS（每个集合的当前版本与迁移函数）、migrateDoc
     settings.ts finance.ts todo.ts
   layout/AppShell.tsx   # 手机底部导航 / ≥900px 侧边栏（纯 CSS）、离线提示条
-  components/ui.tsx     # PageHeader、Card、Tabs、Modal、ProgressBar、Empty
+  components/ui.tsx     # PageHeader、Card、Tabs、Modal、ProgressBar、Empty（空状态文字）
+  components/Logo.tsx   # app 标志（与 public/favicon.svg 同图形）；icons.tsx 手绘线条图标
   pages/                # Home（dashboard，渲染各模块卡片）、Settings（主题、备份、登出）、Login
   modules/
     registry.ts         # ★ 模块注册表
@@ -52,7 +53,7 @@ firestore.rules  firestore.indexes.json  firebase.json
 .github/workflows/      # ci.yml（全部测试）、deploy.yml（push main → GitHub Pages）
 ```
 
-模块定义（`src/core/modules.ts`）：`{ id, title, icon, path, navOrder, Page (lazy), dashboardCards?, collections }`。
+模块定义（`src/core/modules.ts`）：`{ id, title, icon, NavIcon?, path, navOrder, Page (lazy), dashboardCards?, collections }`。
 
 ## 模块一览
 
@@ -68,7 +69,7 @@ firestore.rules  firestore.indexes.json  firebase.json
 全部在 `users/{uid}/<集合>/{docId}`，每个文档都有 `schemaVersion, createdAt, updatedAt`（`id` 不存进文档，读取时由文档 id 填入）。
 
 - `finance_transactions`：`type: 'expense'|'income'`, `amountCents`（正整数）, `categoryId`, `date 'YYYY-MM-DD'`, `note`
-- `finance_categories`：`name, type, icon(emoji), color, order, archived`。默认类别 id：`exp-*`、`inc-*`。删除 = `archived: true`
+- `finance_categories`：`name, type, icon, color, order, archived`（v2：`icon` 是线条图标 key，见 `finance/categoryIcons.tsx`；不认识的值当 emoji 文字显示）。默认类别 id：`exp-*`、`inc-*`。删除 = `archived: true`
 - `finance_budgets/default`：`monthlyCents | null`, `byCategory: { [categoryId]: cents }`, `warnRatio`（默认 0.8）。每月重复使用
 - `todo_tasks`：`title, notes, projectId|null, priority 1..4（1 最高）, dueDate|null, dueTime 'HH:mm'|null, subtasks[{id,title,done}], recurrence|null, seriesId|null, reminders[], completed, completedAt|null`
   - `recurrence`：`{ freq: daily|weekly|monthly|custom, interval, unit: day|week|month, byWeekday?: 0..6[] }`
@@ -78,6 +79,14 @@ firestore.rules  firestore.indexes.json  firebase.json
 - `todo_projects`：`name, color, order, archived`。默认：学业 `proj-study`、LI `proj-li`、游戏 `proj-games`、学习计划 `proj-plan`
 
 备份文件格式：`{ format: 'my-hub-backup', formatVersion: 1, exportedAt, schemaVersions, collections: { <集合>: [{ id, ...data }] } }`。
+
+## 设计风格：暖调自然绿 · 手绘
+
+- 颜色全用 `src/index.css` 的 CSS 变量（`--bg` 燕麦奶油色、`--primary` 苔绿、`--accent` 蜂蜜黄、`--ink` 深橄榄描边…），**不要写死颜色**，深色模式才会正确
+- 手绘感：`--wobble` 不规则圆角、2px `--ink` 描边、`--pop` 错位实色阴影、虚线分隔；标题字体 `--font-hand`（ZCOOL KuaiLe），数字用 Nunito
+- **不放吉祥物/插图**（拥有者试过狐狸、猫的简笔画都不喜欢）；品牌只用 `<Logo />`。空状态用 `<Empty>`（一行淡色文字）
+- 导航图标是手绘线条 SVG（`src/components/icons.tsx`），模块用 `NavIcon` 提供；类别图标也是同风格线条 SVG（`finance/categoryIcons.tsx` 的 `<CategoryIcon>`，用类别色描边）；颜色（类别、项目、优先级）用大地色系，别用鲜艳色
+- 新 UI 优先复用 `.card` `.btn` `.chip` `.tabs` `.list` `.stat` 等共用 class
 
 ## 命名规则
 

@@ -1,5 +1,6 @@
 import { Suspense } from 'react'
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { Logo } from './components/Logo'
 import { AuthProvider, useAuth } from './core/auth'
 import { isConfigured } from './core/firebase'
 import { Toaster } from './core/toast'
@@ -12,7 +13,12 @@ import { Settings } from './pages/Settings'
 function Gate() {
   const { user, loading } = useAuth()
   if (!isConfigured) return <ConfigMissing />
-  if (loading) return <div className="splash">my-hub</div>
+  if (loading)
+    return (
+      <div className="splash">
+        <Logo size={72} className="splash-logo" />
+      </div>
+    )
   if (!user) return <Login />
   return (
     <AppShell>

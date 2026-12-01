@@ -3,7 +3,8 @@ import type { BaseDoc } from './common'
 /** Todo 模块（moduleId: todo）的数据结构 */
 
 export const TODO_TASK_VERSION = 1
-export const TODO_PROJECT_VERSION = 1
+/** v2：默认项目颜色换成大地色（见 migrations.ts） */
+export const TODO_PROJECT_VERSION = 2
 
 /** 1 = 最高（P1），4 = 最低/无 */
 export type Priority = 1 | 2 | 3 | 4

@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { todayStr } from '../../core/dates'
 import { centsToInput, parseAmount } from '../../core/money'
 import type { FinanceCategory, FinanceTransaction, TxType } from '../../schema'
+import { CategoryIcon } from './categoryIcons'
 
 export interface TxDraft {
   type: TxType
@@ -102,7 +103,7 @@ export function TxForm({ categories, initial, quick, onSubmit, onDelete }: Props
               if (cents !== null) setTimeout(() => saveRef.current?.focus())
             }}
           >
-            <span aria-hidden>{c.icon}</span>
+            <CategoryIcon icon={c.icon} size={18} />
             {c.name}
           </button>
         ))}

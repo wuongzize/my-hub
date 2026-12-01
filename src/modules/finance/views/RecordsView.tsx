@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Card, Modal } from '../../../components/ui'
+import { Card, Modal, Empty } from '../../../components/ui'
 import { useUid } from '../../../core/auth'
 import { downloadFile, toCsv } from '../../../core/csv'
 import { currentMonth, monthOf } from '../../../core/dates'
@@ -50,7 +50,7 @@ export function RecordsView() {
         </div>
       </Card>
       <Card>
-        {loading ? <p className="empty">载入中…</p> : list.length ? <TxList txs={list} categories={categories} onSelect={setEditing} /> : <p className="empty">没有记录</p>}
+        {loading ? <p className="empty">载入中…</p> : list.length ? <TxList txs={list} categories={categories} onSelect={setEditing} /> : <Empty>没有记录</Empty>}
       </Card>
       {editing && (
         <Modal title="编辑记录" onClose={() => setEditing(null)}>

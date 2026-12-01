@@ -73,11 +73,13 @@ import { lazy } from 'react'
 import type { HubModule } from '../../core/modules'
 import { COLLECTIONS } from '../../schema'
 import { HabitsDashboardCard } from './DashboardCard'
+import { FlameIcon } from './FlameIcon' // 手绘风线条图标（可选，参考 src/components/icons.tsx）
 
 const habits: HubModule = {
   id: 'habits',
   title: '打卡',
-  icon: '🔥',
+  icon: '🔥',                         // 备用 emoji
+  NavIcon: FlameIcon,                 // 导航用的线条图标（推荐）
   path: '/habits',
   navOrder: 30,                       // 导航位置（todo=10, finance=20）
   Page: lazy(() => import('./HabitsPage')),
@@ -109,5 +111,5 @@ export const modules: HubModule[] = [
 - [ ] 若用到「范围查询 + 排序不同字段」的复合查询，在 `firestore.indexes.json` 加索引
 - [ ] 在 `tests/e2e/` 加一个主要流程的测试
 - [ ] 在 `CLAUDE.md` 的「模块一览」加一行
-- [ ] 手机宽度（390px）和深色模式下看过
+- [ ] 手机宽度（390px）和深色模式下看过；外观照 CLAUDE.md「设计风格」（用 index.css 的共用 class、CSS 变量，空状态用 `<Empty>`）
 - [ ] 底部导航超过 5～6 项会变窄/可横向滚动；模块很多时考虑调整 `navOrder`

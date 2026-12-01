@@ -18,7 +18,7 @@ export default defineConfig({
   },
   projects: [
     { name: 'mobile', use: { ...devices['Pixel 7'] } },
-    { name: 'desktop', use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 800 } }, testMatch: /layout\.spec/ },
+    { name: 'desktop', use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 800 } }, testMatch: /(layout|zz-shots)\.spec/ },
   ],
   webServer: {
     command: 'npx vite --mode emulator --port 5199 --host 127.0.0.1 --strictPort',

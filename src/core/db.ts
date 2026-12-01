@@ -6,6 +6,7 @@ import {
   query,
   setDoc,
   updateDoc,
+  writeBatch,
   type DocumentData,
   type FirestoreDataConverter,
   type QueryConstraint,
@@ -64,6 +65,16 @@ export function createDoc<T extends BaseDoc>(uid: string, name: CollectionName, 
   const full = { ...data, id: docId, schemaVersion: currentVersion(name), createdAt: now, updatedAt: now } as T
   setDoc(userDoc<T>(uid, name, docId), full).catch(reportError('保存'))
   return docId
+}
+
+/** 一次（原子地）建立多份固定 id 的文档，用于默认数据：本地快照会一次出现全部，不会只看到一半。 */
+export function seedDocs<T extends BaseDoc>(uid: string, name: CollectionName, items: (NewDoc<T> & { id: string })[]) {
+  const batch = writeBatch(db)
+  const now = Date.now()
+  for (const { id, ...data } of items) {
+    batch.set(userDoc<T>(uid, name, id), { ...data, id, schemaVersion: currentVersion(name), createdAt: now, updatedAt: now } as unknown as T)
+  }
+  batch.commit().catch(reportError('保存'))
 }
 
 /** 整个文档写入（覆盖），用于导入备份、upsert 单例文档。 */

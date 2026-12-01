@@ -84,6 +84,7 @@ export function Modal({ title, onClose, children }: { title: string; onClose: ()
   )
 }
 
+/** 空状态：一行淡色文字 */
 export function Empty({ children }: { children: ReactNode }) {
   return <p className="empty">{children}</p>
 }

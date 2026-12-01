@@ -7,6 +7,7 @@ import { toast } from '../../../core/toast'
 import { saveBudget } from '../actions'
 import { useBudget, useCategories, useTransactionsInMonths } from '../hooks'
 import { budgetStatus, summarizeMonth } from '../logic'
+import { CategoryIcon } from '../categoryIcons'
 
 export function BudgetView() {
   const uid = useUid()
@@ -81,8 +82,8 @@ export function BudgetView() {
           <h3 className="list-group-title">各类别预算 (RM)</h3>
           {expenseCats.map((c) => (
             <label key={c.id} className="row gap">
-              <span className="grow">
-                {c.icon} {c.name}
+              <span className="grow row gap" style={{ alignItems: 'center' }}>
+                <CategoryIcon icon={c.icon} size={18} color={c.color} /> {c.name}
               </span>
               <input
                 className="input"

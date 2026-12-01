@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Logo } from '../components/Logo'
 import { signInEmulatorTestUser, signInWithGoogle } from '../core/auth'
 import { useEmulator } from '../core/firebase'
 
@@ -8,9 +9,9 @@ export function Login() {
   return (
     <div className="login">
       <div className="login-card">
-        <div className="login-logo">🗂️</div>
+        <Logo size={84} />
         <h1>my-hub</h1>
-        <p className="muted">个人管理 · 记账 · 待办</p>
+        <p className="muted" style={{ margin: 0 }}>记账、待办，一个地方搞定</p>
         <button className="btn btn-primary btn-lg" onClick={run(signInWithGoogle)}>
           使用 Google 登录
         </button>
@@ -29,6 +30,7 @@ export function ConfigMissing() {
   return (
     <div className="login">
       <div className="login-card">
+        <Logo size={72} />
         <h1>缺少 Firebase 配置</h1>
         <p className="muted">
           请复制 <code>.env.example</code> 为 <code>.env.local</code> 并填入 Firebase 配置，或用{' '}

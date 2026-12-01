@@ -95,7 +95,7 @@ export function Settings() {
           登出
         </button>
       </Card>
-      <p className="muted small center">my-hub · {__APP_VERSION__}</p>
+      <p className="empty small">my-hub · {__APP_VERSION__}</p>
     </div>
   )
 }

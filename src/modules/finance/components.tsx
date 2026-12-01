@@ -1,6 +1,7 @@
 import { addMonthsToMonth, friendlyDate, monthLabel } from '../../core/dates'
 import { formatRM } from '../../core/money'
 import type { FinanceCategory, FinanceTransaction } from '../../schema'
+import { CategoryIcon } from './categoryIcons'
 
 export function MonthPicker({ month, onChange }: { month: string; onChange: (m: string) => void }) {
   return (
@@ -44,8 +45,8 @@ export function TxList({
               const c = cat.get(t.categoryId)
               return (
                 <li key={t.id} className="list-item" onClick={() => onSelect?.(t)} style={{ cursor: onSelect ? 'pointer' : undefined }}>
-                  <span className="tx-icon" aria-hidden>
-                    {c?.icon ?? '❔'}
+                  <span className="tx-icon" aria-hidden style={c ? { background: c.color + '26' } : undefined}>
+                    <CategoryIcon icon={c?.icon} color={c?.color} />
                   </span>
                   <div className="tx-main">
                     <div>{c?.name ?? '未知类别'}</div>
