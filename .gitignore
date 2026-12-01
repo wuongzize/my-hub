@@ -28,6 +28,7 @@ dist-ssr
 .env.*
 !.env.example
 !.env.emulator
+!.env.production
 firebase-debug.log
 firestore-debug.log
 ui-debug.log

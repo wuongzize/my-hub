@@ -91,5 +91,5 @@ firestore.rules  firestore.indexes.json  firebase.json
 
 - `npm run emulators` + `npm run dev:emu`：本地模拟器开发（`.env.emulator`），登录页有「模拟器测试登录」
 - `npm test`（Vitest，`TZ=Asia/Singapore`）、`npm run test:rules`、`npm run test:e2e`（Playwright，Pixel 7 + Desktop Chrome，跑在模拟器）
-- Firebase 配置从 `VITE_FIREBASE_*` 环境变量读取；未设定时显示「缺少 Firebase 配置」页
-- 部署：push 到 `main` → `deploy.yml` 用 GitHub Secrets 建置（`BASE_PATH=/my-hub/`）→ GitHub Pages。安全规则需手动 `npm run deploy:rules`
+- Firebase 配置从 `VITE_FIREBASE_*` 环境变量读取：正式环境在 `.env.production`（项目 `my-hub-3412e`，不是机密），模拟器在 `.env.emulator`；未设定时显示「缺少 Firebase 配置」页
+- 部署：push 到 `main` → `deploy.yml` 建置（`BASE_PATH=/my-hub/`）→ GitHub Pages。安全规则需手动 `npm run deploy:rules`（`.firebaserc` 的 `prod` alias）

@@ -1,5 +1,6 @@
 {
   "projects": {
-    "default": "demo-my-hub"
+    "default": "demo-my-hub",
+    "prod": "my-hub-3412e"
   }
 }

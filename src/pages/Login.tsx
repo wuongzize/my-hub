@@ -32,7 +32,7 @@ export function ConfigMissing() {
         <h1>缺少 Firebase 配置</h1>
         <p className="muted">
           请复制 <code>.env.example</code> 为 <code>.env.local</code> 并填入 Firebase 配置，或用{' '}
-          <code>npm run dev:emu</code> 连接本地模拟器。部署时请在 GitHub Secrets 设置 <code>VITE_FIREBASE_*</code>
+          <code>npm run dev:emu</code> 连接本地模拟器。正式环境的配置在 <code>.env.production</code>
           。详见 README。
         </p>
       </div>
