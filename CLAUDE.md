@@ -69,7 +69,7 @@ firestore.rules  firestore.indexes.json  firebase.json
 全部在 `users/{uid}/<集合>/{docId}`，每个文档都有 `schemaVersion, createdAt, updatedAt`（`id` 不存进文档，读取时由文档 id 填入）。
 
 - `finance_transactions`：`type: 'expense'|'income'`, `amountCents`（正整数）, `categoryId`, `date 'YYYY-MM-DD'`, `note`
-- `finance_categories`：`name, type, icon(emoji), color, order, archived`。默认类别 id：`exp-*`、`inc-*`。删除 = `archived: true`
+- `finance_categories`：`name, type, icon, color, order, archived`（v2：`icon` 是线条图标 key，见 `finance/categoryIcons.tsx`；不认识的值当 emoji 文字显示）。默认类别 id：`exp-*`、`inc-*`。删除 = `archived: true`
 - `finance_budgets/default`：`monthlyCents | null`, `byCategory: { [categoryId]: cents }`, `warnRatio`（默认 0.8）。每月重复使用
 - `todo_tasks`：`title, notes, projectId|null, priority 1..4（1 最高）, dueDate|null, dueTime 'HH:mm'|null, subtasks[{id,title,done}], recurrence|null, seriesId|null, reminders[], completed, completedAt|null`
   - `recurrence`：`{ freq: daily|weekly|monthly|custom, interval, unit: day|week|month, byWeekday?: 0..6[] }`
@@ -85,7 +85,7 @@ firestore.rules  firestore.indexes.json  firebase.json
 - 颜色全用 `src/index.css` 的 CSS 变量（`--bg` 燕麦奶油色、`--primary` 苔绿、`--accent` 蜂蜜黄、`--ink` 深橄榄描边…），**不要写死颜色**，深色模式才会正确
 - 手绘感：`--wobble` 不规则圆角、2px `--ink` 描边、`--pop` 错位实色阴影、虚线分隔；标题字体 `--font-hand`（ZCOOL KuaiLe），数字用 Nunito
 - **不放吉祥物/插图**（拥有者试过狐狸、猫的简笔画都不喜欢）；品牌只用 `<Logo />`。空状态用 `<Empty>`（一行淡色文字）
-- 导航图标是手绘线条 SVG（`src/components/icons.tsx`），模块用 `NavIcon` 提供；emoji 只用在用户可编辑的内容（类别）里
+- 导航图标是手绘线条 SVG（`src/components/icons.tsx`），模块用 `NavIcon` 提供；类别图标也是同风格线条 SVG（`finance/categoryIcons.tsx` 的 `<CategoryIcon>`，用类别色描边）；颜色（类别、项目、优先级）用大地色系，别用鲜艳色
 - 新 UI 优先复用 `.card` `.btn` `.chip` `.tabs` `.list` `.stat` 等共用 class
 
 ## 命名规则

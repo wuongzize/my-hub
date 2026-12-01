@@ -3,7 +3,8 @@ import type { BaseDoc } from './common'
 /** 记账模块（moduleId: finance）的数据结构 */
 
 export const FINANCE_TRANSACTION_VERSION = 1
-export const FINANCE_CATEGORY_VERSION = 1
+/** v2：icon 改存线条图标 key；默认类别换成大地色（见 migrations.ts） */
+export const FINANCE_CATEGORY_VERSION = 2
 export const FINANCE_BUDGET_VERSION = 1
 
 export type TxType = 'expense' | 'income'
@@ -23,7 +24,7 @@ export interface FinanceTransaction extends BaseDoc {
 export interface FinanceCategory extends BaseDoc {
   name: string
   type: TxType
-  /** 一个 emoji */
+  /** 线条图标 key（modules/finance/categoryIcons.tsx），不认识的值当文字（emoji）显示 */
   icon: string
   /** CSS 颜色，用于图表 */
   color: string

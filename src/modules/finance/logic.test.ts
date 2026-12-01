@@ -60,7 +60,7 @@ describe('finance logic', () => {
       ['food', 'over'],
       ['bus', 'warn'],
     ])
-    expect(budgetAlerts(lines)).toEqual(['本月总预算已用 88%', '🍜 餐饮已超支 RM 2.50', '🍜 交通已用 83%'])
+    expect(budgetAlerts(lines)).toEqual(['本月总预算已用 88%', '餐饮已超支 RM 2.50', '交通已用 83%'])
     expect(budgetStatus(null, summarizeMonth(txs, '2026-12'), cats)).toEqual([])
   })
 

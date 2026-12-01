@@ -32,7 +32,7 @@ export function FinanceDashboardCard() {
       )}
       <div className="small muted">
         收入 {formatRM(s.income)}
-        {topCat && ` · 最多：${topCat.icon} ${topCat.name} ${formatRM(top[1])}`}
+        {topCat && ` · 最多：${topCat.name} ${formatRM(top[1])}`}
       </div>
       {alerts.length > 0 && <div className="alert alert-danger small">⚠️ {alerts.join('；')}</div>}
     </Card>

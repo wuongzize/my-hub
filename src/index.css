@@ -269,3 +269,11 @@ input[type='checkbox'].check:checked::after { content: ''; width: 6px; height: 1
 .prio { font-weight: 800; }
 .quick-add { display: flex; gap: 8px; }
 .custom-recur { padding: 10px; border-radius: var(--wobble-sm); background: var(--surface-2); border: 2px dashed var(--border); }
+
+/* 类别图标选择器 */
+.icon-picker { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.icon-pick {
+  width: 40px; height: 40px; display: grid; place-items: center; cursor: pointer; color: var(--muted);
+  background: var(--surface); border: 2px dashed var(--border); border-radius: var(--wobble-sm);
+}
+.icon-pick.active { color: var(--primary-contrast); background: var(--primary); border: 2px solid var(--ink); box-shadow: var(--pop-sm); }

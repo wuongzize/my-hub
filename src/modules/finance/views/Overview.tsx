@@ -31,7 +31,7 @@ export function Overview() {
     const fake = { ...d, id: 'pending', schemaVersion: 1, createdAt: 0, updatedAt: 0 } as FinanceTransaction
     const after = budgetAlerts(budgetStatus(budget, summarizeMonth([...txs, fake], month), categories))
     const newAlerts = after.filter((a) => !alerts.includes(a))
-    toast(`已记录 ${cat?.icon ?? ''} ${cat?.name ?? ''} ${formatRM(d.amountCents)}`, 'success', 2000)
+    toast(`已记录 ${cat?.name ?? ''} ${formatRM(d.amountCents)}`, 'success', 2000)
     if (d.type === 'expense' && monthOf(d.date) === month && newAlerts.length) toast('⚠️ ' + newAlerts.join('；'), 'warn', 5000)
   }
 

@@ -90,7 +90,7 @@ export function budgetStatus(
   for (const [catId, limit] of Object.entries(budget.byCategory ?? {})) {
     if (!limit) continue
     const cat = categories.find((c) => c.id === catId)
-    lines.push(mk(catId, cat ? `${cat.icon} ${cat.name}` : '（已删除类别）', summary.expenseByCategory[catId] ?? 0, limit))
+    lines.push(mk(catId, cat ? cat.name : '（已删除类别）', summary.expenseByCategory[catId] ?? 0, limit))
   }
   return lines
 }
