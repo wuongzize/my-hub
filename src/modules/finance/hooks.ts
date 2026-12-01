@@ -10,7 +10,9 @@ import {
   type FinanceCategory,
   type FinanceTransaction,
 } from '../../schema'
+import { useAccounts } from '../assets/hooks'
 import { DEFAULT_CATEGORIES } from './defaults'
+import { linkableAccounts } from './logic'
 
 const C = COLLECTIONS
 
@@ -44,4 +46,11 @@ export function useAllTransactions() {
 
 export function useBudget() {
   return useDocument<FinanceBudget>(C.financeBudgets, FINANCE_BUDGET_DOC_ID)
+}
+
+/** 资产模块里可以连动记账的账户（RM、未归档），按顺序。另回传全部账户（显示旧记录的账户名用） */
+export function useLinkableAccounts() {
+  const { data } = useAccounts()
+  const all = [...data].sort((a, b) => a.order - b.order || a.createdAt - b.createdAt)
+  return { linkable: linkableAccounts(all), all }
 }

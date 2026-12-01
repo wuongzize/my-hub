@@ -1,13 +1,33 @@
-import { createDoc, patchDoc, putDoc, removeDoc } from '../../core/db'
-import { COLLECTIONS, FINANCE_BUDGET_DOC_ID, currentVersion, type FinanceBudget, type FinanceCategory, type FinanceTransaction } from '../../schema'
+import { createDoc, incrementDoc, patchDoc, putDoc, removeDoc } from '../../core/db'
+import { COLLECTIONS, FINANCE_BUDGET_DOC_ID, currentVersion, type AssetAccount, type FinanceBudget, type FinanceCategory, type FinanceTransaction } from '../../schema'
+import { balanceDeltas } from './logic'
 import type { TxDraft } from './TxForm'
 
 const C = COLLECTIONS
+type Acc = Pick<AssetAccount, 'id' | 'kind' | 'currency'>
 
-export const addTransaction = (uid: string, d: TxDraft) => createDoc<FinanceTransaction>(uid, C.financeTransactions, d)
-export const updateTransaction = (uid: string, id: string, d: TxDraft) =>
-  patchDoc<FinanceTransaction>(uid, C.financeTransactions, id, d)
-export const deleteTransaction = (uid: string, id: string) => removeDoc(uid, C.financeTransactions, id)
+/** 按记录变化调整资产账户余额（increment，离线 / 多设备都安全） */
+function applyBalances(uid: string, prev: TxDraft | null, next: TxDraft | null, accounts: Acc[]) {
+  const now = Date.now()
+  for (const [id, delta] of Object.entries(balanceDeltas(prev, next, accounts))) {
+    incrementDoc(uid, C.assetsAccounts, id, { balanceCents: delta }, { balanceAt: now })
+  }
+}
+
+export function addTransaction(uid: string, d: TxDraft, accounts: Acc[]) {
+  createDoc<FinanceTransaction>(uid, C.financeTransactions, d)
+  applyBalances(uid, null, d, accounts)
+}
+
+export function updateTransaction(uid: string, prev: FinanceTransaction, d: TxDraft, accounts: Acc[]) {
+  patchDoc<FinanceTransaction>(uid, C.financeTransactions, prev.id, d)
+  applyBalances(uid, prev, d, accounts)
+}
+
+export function deleteTransaction(uid: string, tx: FinanceTransaction, accounts: Acc[]) {
+  removeDoc(uid, C.financeTransactions, tx.id)
+  applyBalances(uid, tx, null, accounts)
+}
 
 export const addCategory = (uid: string, c: Omit<FinanceCategory, 'id' | 'schemaVersion' | 'createdAt' | 'updatedAt'>) =>
   createDoc<FinanceCategory>(uid, C.financeCategories, c)

@@ -98,6 +98,7 @@ export function AccountForm({ initial, onSubmit, onDelete }: Props) {
       </div>
       <p className="small muted" style={{ margin: 0 }}>
         {kind === 'stock' ? '填券商 app 里这个户口现在的总值（股票市值 + 现金）。' : kind === 'debt' ? '负债填正数，会从总资产扣掉。' : '填现在的余额。'}
+        {currency === 'MYR' && kind !== 'stock' && '记账时选这个账户，余额会自动加减。'}
       </p>
       <label className="field">
         备注

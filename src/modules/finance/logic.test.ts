@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import type { FinanceBudget, FinanceCategory, FinanceTransaction } from '../../schema'
-import { budgetAlerts, budgetStatus, compare, dailyCumulative, monthlyTrend, searchTransactions, summarizeMonth, transactionsCsvRows } from './logic'
+import type { AssetAccount, FinanceBudget, FinanceCategory, FinanceTransaction } from '../../schema'
+import { balanceDeltas, budgetAlerts, budgetStatus, compare, dailyCumulative, monthlyTrend, searchTransactions, summarizeMonth, transactionsCsvRows } from './logic'
 
 let n = 0
 const tx = (p: Partial<FinanceTransaction>): FinanceTransaction => ({
@@ -13,6 +13,7 @@ const tx = (p: Partial<FinanceTransaction>): FinanceTransaction => ({
   categoryId: 'food',
   date: '2026-12-01',
   note: '',
+  accountId: null,
   ...p,
 })
 const cat = (id: string, name: string): FinanceCategory => ({ id, name, schemaVersion: 1, createdAt: 0, updatedAt: 0, type: 'expense', icon: '🍜', color: '#f00', order: 0, archived: false })
@@ -77,5 +78,43 @@ describe('finance logic', () => {
     expect(rows[0]).toEqual(['日期', '类型', '类别', '金额 (RM)', '备注'])
     expect(rows[1]).toEqual(['2026-12-05', '收入', '', 1000, ''])
     expect(rows[4]).toEqual(['2026-11-20', '支出', '餐饮', -20, ''])
+  })
+})
+
+describe('连动资产账户余额', () => {
+  const accounts = [
+    { id: 'cash', kind: 'cash', currency: 'MYR' },
+    { id: 'bank', kind: 'bank', currency: 'MYR' },
+    { id: 'cc', kind: 'debt', currency: 'MYR' },
+    { id: 'us', kind: 'stock', currency: 'USD' },
+  ] as const
+  const acc = accounts as unknown as Pick<AssetAccount, 'id' | 'kind' | 'currency'>[]
+  const t = (type: 'expense' | 'income', amountCents: number, accountId: string | null) => ({ type, amountCents, accountId })
+
+  it('新增：支出扣、收入加', () => {
+    expect(balanceDeltas(null, t('expense', 1250, 'cash'), acc)).toEqual({ cash: -1250 })
+    expect(balanceDeltas(null, t('income', 100000, 'bank'), acc)).toEqual({ bank: 100000 })
+  })
+  it('信用卡：支出 → 欠款增加，还款（收入）→ 减少', () => {
+    expect(balanceDeltas(null, t('expense', 5000, 'cc'), acc)).toEqual({ cc: 5000 })
+    expect(balanceDeltas(null, t('income', 5000, 'cc'), acc)).toEqual({ cc: -5000 })
+  })
+  it('编辑金额：只调差额', () => {
+    expect(balanceDeltas(t('expense', 1250, 'cash'), t('expense', 2000, 'cash'), acc)).toEqual({ cash: -750 })
+  })
+  it('编辑换账户：旧账户还回去、新账户扣', () => {
+    expect(balanceDeltas(t('expense', 1000, 'cash'), t('expense', 1000, 'bank'), acc)).toEqual({ cash: 1000, bank: -1000 })
+  })
+  it('支出改成收入', () => {
+    expect(balanceDeltas(t('expense', 1000, 'cash'), t('income', 1000, 'cash'), acc)).toEqual({ cash: 2000 })
+  })
+  it('删除：还回去；没改东西：不动', () => {
+    expect(balanceDeltas(t('expense', 1000, 'cash'), null, acc)).toEqual({ cash: 1000 })
+    expect(balanceDeltas(t('expense', 1000, 'cash'), t('expense', 1000, 'cash'), acc)).toEqual({})
+  })
+  it('不连动、找不到账户、美元账户 → 不动', () => {
+    expect(balanceDeltas(null, t('expense', 1000, null), acc)).toEqual({})
+    expect(balanceDeltas(null, t('expense', 1000, 'gone'), acc)).toEqual({})
+    expect(balanceDeltas(null, t('expense', 1000, 'us'), acc)).toEqual({})
   })
 })

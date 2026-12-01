@@ -70,7 +70,7 @@ firestore.rules  firestore.indexes.json  firebase.json
 
 全部在 `users/{uid}/<集合>/{docId}`，每个文档都有 `schemaVersion, createdAt, updatedAt`（`id` 不存进文档，读取时由文档 id 填入）。
 
-- `finance_transactions`：`type: 'expense'|'income'`, `amountCents`（正整数）, `categoryId`, `date 'YYYY-MM-DD'`, `note`
+- `finance_transactions`：`type: 'expense'|'income'`, `amountCents`（正整数）, `categoryId`, `date 'YYYY-MM-DD'`, `note`, `accountId|null`（v2：连动 `assets_accounts`。新增/编辑/删除记录时用 `incrementDoc` 调整该账户 `balanceCents`，见 `finance/logic.ts: balanceDeltas`；只连动 RM 账户；负债账户支出 → 欠款增加。上次用的账户记在本机 localStorage）
 - `finance_categories`：`name, type, icon, color, order, archived`（v2：`icon` 是线条图标 key，见 `finance/categoryIcons.tsx`；不认识的值当 emoji 文字显示）。默认类别 id：`exp-*`、`inc-*`。删除 = `archived: true`
 - `finance_budgets/default`：`monthlyCents | null`, `byCategory: { [categoryId]: cents }`, `warnRatio`（默认 0.8）。每月重复使用
 - `todo_tasks`：`title, notes, projectId|null, priority 1..4（1 最高）, dueDate|null, dueTime 'HH:mm'|null, subtasks[{id,title,done}], recurrence|null, seriesId|null, reminders[], completed, completedAt|null`

@@ -259,6 +259,9 @@ input[type='checkbox'].check:checked::after { content: ''; width: 6px; height: 1
 .subnav a.active { background: var(--surface); color: var(--text); border-color: var(--ink); box-shadow: var(--pop-sm); }
 .chart { width: 100%; height: 240px; }
 
+.account-chips { align-items: center; gap: 6px; }
+.chip-sm { padding: 4px 10px; font-size: 0.86rem; }
+
 /* ===== Todo ===== */
 .task-item { align-items: flex-start; }
 .task-main { flex: 1; min-width: 0; text-align: left; background: none; border: 0; padding: 0; cursor: pointer; display: flex; flex-direction: column; gap: 2px; }

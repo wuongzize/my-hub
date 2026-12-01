@@ -2,6 +2,7 @@ import {
   collection,
   deleteDoc,
   doc,
+  increment,
   onSnapshot,
   query,
   setDoc,
@@ -86,6 +87,15 @@ export function patchDoc<T extends BaseDoc>(uid: string, name: CollectionName, i
   updateDoc(doc(db, 'users', uid, name, id), { ...patch, updatedAt: Date.now() } as DocumentData).catch(
     reportError('更新'),
   )
+}
+
+/**
+ * 把数字栏位原子地加减（Firestore increment）：离线时先在本地生效，
+ * 多台设备同时加减也会累加，不会互相覆盖。例：incrementDoc(uid, C.assetsAccounts, id, { balanceCents: -1250 })
+ */
+export function incrementDoc(uid: string, name: CollectionName, id: string, deltas: Record<string, number>, patch: DocumentData = {}) {
+  const inc = Object.fromEntries(Object.entries(deltas).map(([k, v]) => [k, increment(v)]))
+  updateDoc(doc(db, 'users', uid, name, id), { ...inc, ...patch, updatedAt: Date.now() }).catch(reportError('更新余额'))
 }
 
 export function removeDoc(uid: string, name: CollectionName, id: string) {
