@@ -8,6 +8,9 @@ export const COLLECTIONS = {
   financeTransactions: 'finance_transactions',
   financeCategories: 'finance_categories',
   financeBudgets: 'finance_budgets',
+  stocksTrades: 'stocks_trades',
+  stocksQuotes: 'stocks_quotes',
+  stocksSettings: 'stocks_settings',
   todoTasks: 'todo_tasks',
   todoProjects: 'todo_projects',
 } as const
