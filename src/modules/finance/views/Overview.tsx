@@ -7,7 +7,7 @@ import { toast } from '../../../core/toast'
 import type { FinanceTransaction } from '../../../schema'
 import { addTransaction } from '../actions'
 import { TxList } from '../components'
-import { useBudget, useCategories, useTransactionsInMonths } from '../hooks'
+import { useBudget, useCategories, useLinkableAccounts, useTransactionsInMonths } from '../hooks'
 import { budgetAlerts, budgetStatus, compare, sortTransactions, summarizeMonth } from '../logic'
 import { TxForm, type TxDraft } from '../TxForm'
 
@@ -18,6 +18,7 @@ export function Overview() {
   const { data: categories } = useCategories()
   const { data: txs } = useTransactionsInMonths(prev, month)
   const { data: budget } = useBudget()
+  const { linkable, all: accounts } = useLinkableAccounts()
   const summary = summarizeMonth(txs, month)
   const prevSummary = summarizeMonth(txs, prev)
   const cmp = compare(summary.expense, prevSummary.expense)
@@ -25,20 +26,21 @@ export function Overview() {
   const recent = sortTransactions(txs.filter((t) => monthOf(t.date) === month)).slice(0, 8)
 
   function save(d: TxDraft) {
-    addTransaction(uid, d)
+    addTransaction(uid, d, accounts)
     const cat = categories.find((c) => c.id === d.categoryId)
     // 保存后立即用「加上这一笔」的数据检查预算
     const fake = { ...d, id: 'pending', schemaVersion: 1, createdAt: 0, updatedAt: 0 } as FinanceTransaction
     const after = budgetAlerts(budgetStatus(budget, summarizeMonth([...txs, fake], month), categories))
     const newAlerts = after.filter((a) => !alerts.includes(a))
-    toast(`已记录 ${cat?.name ?? ''} ${formatRM(d.amountCents)}`, 'success', 2000)
+    const acc = d.accountId ? accounts.find((a) => a.id === d.accountId) : undefined
+    toast(`已记录 ${cat?.name ?? ''} ${formatRM(d.amountCents)}${acc ? `（${acc.name}）` : ''}`, 'success', 2000)
     if (d.type === 'expense' && monthOf(d.date) === month && newAlerts.length) toast('⚠️ ' + newAlerts.join('；'), 'warn', 5000)
   }
 
   return (
     <>
       <Card>
-        <TxForm quick categories={categories} onSubmit={save} />
+        <TxForm quick categories={categories} accounts={linkable} onSubmit={save} />
       </Card>
       {alerts.length > 0 && (
         <div className="alert alert-danger" role="alert">
@@ -66,7 +68,7 @@ export function Overview() {
         </p>
       </Card>
       <Card title="最近记录" action={<Link to="/finance/records">全部 ›</Link>}>
-        {recent.length ? <TxList txs={recent} categories={categories} /> : <Empty>这个月还没有记录，记第一笔吧</Empty>}
+        {recent.length ? <TxList txs={recent} categories={categories} accounts={accounts} /> : <Empty>这个月还没有记录，记第一笔吧</Empty>}
       </Card>
     </>
   )

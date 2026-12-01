@@ -39,7 +39,11 @@ export const SCHEMAS: Record<CollectionName, CollectionSchema> = {
   [COLLECTIONS.assetsAccounts]: { current: ASSETS_ACCOUNT_VERSION, migrations: {} },
   [COLLECTIONS.assetsSnapshots]: { current: ASSETS_SNAPSHOT_VERSION, migrations: {} },
   [COLLECTIONS.assetsSettings]: { current: ASSETS_SETTINGS_VERSION, migrations: {} },
-  [COLLECTIONS.financeTransactions]: { current: FINANCE_TRANSACTION_VERSION, migrations: {} },
+  [COLLECTIONS.financeTransactions]: {
+    current: FINANCE_TRANSACTION_VERSION,
+    // v1 → v2：旧记录不连动任何账户
+    migrations: { 1: (d) => ({ ...d, accountId: d.accountId ?? null }) },
+  },
   [COLLECTIONS.financeCategories]: {
     current: FINANCE_CATEGORY_VERSION,
     migrations: { 1: (d) => ({ ...d, icon: iconKey(d.icon), color: earthy(d.color) }) },

@@ -7,7 +7,7 @@ import { formatRM } from '../../../core/money'
 import type { FinanceTransaction } from '../../../schema'
 import { deleteTransaction, updateTransaction } from '../actions'
 import { MonthPicker, TxList } from '../components'
-import { useAllTransactions, useCategories } from '../hooks'
+import { useAllTransactions, useCategories, useLinkableAccounts } from '../hooks'
 import { searchTransactions, sortTransactions, transactionsCsvRows } from '../logic'
 import { TxForm } from '../TxForm'
 
@@ -18,6 +18,7 @@ export function RecordsView() {
   const [q, setQ] = useState('')
   const [editing, setEditing] = useState<FinanceTransaction | null>(null)
   const { data: categories } = useCategories()
+  const { linkable, all: accounts } = useLinkableAccounts()
   // 个人用量不大，直接订阅全部交易，搜索可以跨月份
   const { data: all, loading } = useAllTransactions()
   const scoped = allMonths ? all : all.filter((t) => monthOf(t.date) === month)
@@ -50,20 +51,21 @@ export function RecordsView() {
         </div>
       </Card>
       <Card>
-        {loading ? <p className="empty">载入中…</p> : list.length ? <TxList txs={list} categories={categories} onSelect={setEditing} /> : <Empty>没有记录</Empty>}
+        {loading ? <p className="empty">载入中…</p> : list.length ? <TxList txs={list} categories={categories} accounts={accounts} onSelect={setEditing} /> : <Empty>没有记录</Empty>}
       </Card>
       {editing && (
         <Modal title="编辑记录" onClose={() => setEditing(null)}>
           <TxForm
             categories={categories}
+            accounts={linkable}
             initial={editing}
             onSubmit={(d) => {
-              updateTransaction(uid, editing.id, d)
+              updateTransaction(uid, editing, d, accounts)
               setEditing(null)
             }}
             onDelete={() => {
               if (confirm('确定删除这笔记录？')) {
-                deleteTransaction(uid, editing.id)
+                deleteTransaction(uid, editing, accounts)
                 setEditing(null)
               }
             }}

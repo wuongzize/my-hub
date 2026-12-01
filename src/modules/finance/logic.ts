@@ -1,7 +1,7 @@
 /** 记账模块的纯函数（无 Firebase 依赖，方便测试） */
 import { addMonthsToMonth, daysInMonth, monthOf } from '../../core/dates'
 import { formatRM } from '../../core/money'
-import type { FinanceBudget, FinanceCategory, FinanceTransaction } from '../../schema'
+import type { AssetAccount, FinanceBudget, FinanceCategory, FinanceTransaction } from '../../schema'
 
 export interface MonthSummary {
   month: string
@@ -137,4 +137,34 @@ export function transactionsCsvRows(txs: FinanceTransaction[], categories: Finan
       t.note,
     ]),
   ]
+}
+
+// ---------- 连动资产账户余额 ----------
+
+/** 能连动的账户：未归档、RM 账户（美元账户不自动扣，避免换汇误差） */
+export function linkableAccounts<T extends Pick<AssetAccount, 'archived' | 'currency'>>(accounts: T[]): T[] {
+  return accounts.filter((a) => !a.archived && a.currency === 'MYR')
+}
+
+type TxLike = Pick<FinanceTransaction, 'type' | 'amountCents' | 'accountId'>
+
+/**
+ * 一笔记录对账户余额的影响（分）。
+ * 一般账户：支出 → 减少、收入 → 增加。负债账户（信用卡）存的是欠款：支出 → 欠款增加、收入（还款）→ 减少。
+ */
+export function txEffect(t: TxLike | null, accounts: Pick<AssetAccount, 'id' | 'kind' | 'currency'>[]): Record<string, number> {
+  if (!t?.accountId) return {}
+  const a = accounts.find((x) => x.id === t.accountId)
+  if (!a || a.currency !== 'MYR') return {}
+  const sign = (t.type === 'expense' ? -1 : 1) * (a.kind === 'debt' ? -1 : 1)
+  return { [a.id]: sign * t.amountCents }
+}
+
+/** 从 prev（旧记录，新增时 null）变成 next（新记录，删除时 null），各账户余额要加减多少。不含 0。 */
+export function balanceDeltas(prev: TxLike | null, next: TxLike | null, accounts: Pick<AssetAccount, 'id' | 'kind' | 'currency'>[]): Record<string, number> {
+  const out: Record<string, number> = {}
+  for (const [id, v] of Object.entries(txEffect(prev, accounts))) out[id] = (out[id] ?? 0) - v
+  for (const [id, v] of Object.entries(txEffect(next, accounts))) out[id] = (out[id] ?? 0) + v
+  for (const id of Object.keys(out)) if (out[id] === 0) delete out[id]
+  return out
 }

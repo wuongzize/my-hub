@@ -1,6 +1,6 @@
 import { addMonthsToMonth, friendlyDate, monthLabel } from '../../core/dates'
 import { formatRM } from '../../core/money'
-import type { FinanceCategory, FinanceTransaction } from '../../schema'
+import type { AssetAccount, FinanceCategory, FinanceTransaction } from '../../schema'
 import { CategoryIcon } from './categoryIcons'
 
 export function MonthPicker({ month, onChange }: { month: string; onChange: (m: string) => void }) {
@@ -20,15 +20,18 @@ export function MonthPicker({ month, onChange }: { month: string; onChange: (m: 
 export function TxList({
   txs,
   categories,
+  accounts = [],
   onSelect,
   groupByDate = true,
 }: {
   txs: FinanceTransaction[]
   categories: FinanceCategory[]
+  accounts?: Pick<AssetAccount, 'id' | 'name'>[]
   onSelect?: (t: FinanceTransaction) => void
   groupByDate?: boolean
 }) {
   const cat = new Map(categories.map((c) => [c.id, c]))
+  const accName = new Map(accounts.map((a) => [a.id, a.name]))
   const groups: { date: string; items: FinanceTransaction[] }[] = []
   for (const t of txs) {
     const last = groups[groups.length - 1]
@@ -43,6 +46,7 @@ export function TxList({
           <ul className="list">
             {g.items.map((t) => {
               const c = cat.get(t.categoryId)
+              const acc = t.accountId ? accName.get(t.accountId) : undefined
               return (
                 <li key={t.id} className="list-item" onClick={() => onSelect?.(t)} style={{ cursor: onSelect ? 'pointer' : undefined }}>
                   <span className="tx-icon" aria-hidden style={c ? { background: c.color + '26' } : undefined}>
@@ -50,9 +54,10 @@ export function TxList({
                   </span>
                   <div className="tx-main">
                     <div>{c?.name ?? '未知类别'}</div>
-                    {(t.note || !groupByDate) && (
+                    {(t.note || acc || !groupByDate) && (
                       <div className="small muted">
                         {!groupByDate && friendlyDate(t.date) + ' '}
+                        {acc && `${acc}${t.note ? ' · ' : ''}`}
                         {t.note}
                       </div>
                     )}

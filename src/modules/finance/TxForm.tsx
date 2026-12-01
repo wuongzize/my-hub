@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { todayStr } from '../../core/dates'
 import { centsToInput, parseAmount } from '../../core/money'
-import type { FinanceCategory, FinanceTransaction, TxType } from '../../schema'
+import type { AssetAccount, FinanceCategory, FinanceTransaction, TxType } from '../../schema'
 import { CategoryIcon } from './categoryIcons'
 
 export interface TxDraft {
@@ -10,10 +10,23 @@ export interface TxDraft {
   categoryId: string
   date: string
   note: string
+  accountId: string | null
+}
+
+/** 本机记住上次用的账户，下次记账默认选它 */
+const LAST_ACCOUNT_KEY = 'my-hub:finance:last-account'
+const readLastAccount = () => {
+  try {
+    return localStorage.getItem(LAST_ACCOUNT_KEY)
+  } catch {
+    return null
+  }
 }
 
 interface Props {
   categories: FinanceCategory[]
+  /** 可连动的资产账户（已过滤成 RM、未归档）；空 = 不显示账户选择 */
+  accounts?: AssetAccount[]
   initial?: FinanceTransaction
   /** 快速记账模式：自动聚焦金额、保存后清空 */
   quick?: boolean
@@ -24,12 +37,17 @@ interface Props {
 /**
  * 记一笔 / 编辑表单。快速流程：输入金额 → 点类别 → 保存（或按 Enter）。
  */
-export function TxForm({ categories, initial, quick, onSubmit, onDelete }: Props) {
+export function TxForm({ categories, accounts = [], initial, quick, onSubmit, onDelete }: Props) {
   const [type, setType] = useState<TxType>(initial?.type ?? 'expense')
   const [amount, setAmount] = useState(initial ? centsToInput(initial.amountCents) : '')
   const [categoryId, setCategoryId] = useState(initial?.categoryId ?? '')
   const [date, setDate] = useState(initial?.date ?? todayStr())
   const [note, setNote] = useState(initial?.note ?? '')
+  // undefined = 还没选过，用默认值（编辑：原记录的账户；新增：上次用的）
+  const [pickedAccount, setPickedAccount] = useState<string | null | undefined>(initial ? initial.accountId : undefined)
+  const fallback = readLastAccount()
+  const accountId =
+    pickedAccount !== undefined ? pickedAccount : accounts.some((a) => a.id === fallback) ? fallback : null
   const [more, setMore] = useState(!quick)
   const amountRef = useRef<HTMLInputElement>(null)
   const saveRef = useRef<HTMLButtonElement>(null)
@@ -40,7 +58,15 @@ export function TxForm({ categories, initial, quick, onSubmit, onDelete }: Props
 
   function submit() {
     if (!valid) return
-    onSubmit({ type, amountCents: cents!, categoryId, date, note: note.trim() })
+    onSubmit({ type, amountCents: cents!, categoryId, date, note: note.trim(), accountId })
+    if (!initial) {
+      try {
+        if (accountId) localStorage.setItem(LAST_ACCOUNT_KEY, accountId)
+        else localStorage.removeItem(LAST_ACCOUNT_KEY)
+      } catch {
+        // 无痕模式等，忽略
+      }
+    }
     if (quick) {
       setAmount('')
       setNote('')
@@ -108,6 +134,23 @@ export function TxForm({ categories, initial, quick, onSubmit, onDelete }: Props
           </button>
         ))}
       </div>
+      {(accounts.length > 0 || (initial?.accountId ?? null) !== null) && (
+        <div className="chips account-chips" role="radiogroup" aria-label="账户">
+          <span className="small muted">{type === 'expense' ? '从' : '存到'}</span>
+          {[{ id: null, name: '不记' }, ...accounts].map((a) => (
+            <button
+              type="button"
+              key={a.id ?? 'none'}
+              role="radio"
+              aria-checked={accountId === a.id}
+              className={accountId === a.id ? 'chip chip-sm active' : 'chip chip-sm'}
+              onClick={() => setPickedAccount(a.id)}
+            >
+              {a.name}
+            </button>
+          ))}
+        </div>
+      )}
       {more ? (
         <div className="row gap">
           <label className="field grow">

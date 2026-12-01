@@ -5,7 +5,7 @@ import { backupCollections, buildBackup, parseBackup } from './backup'
 const C = COLLECTIONS
 
 describe('backup', () => {
-  const tx = { id: 't1', schemaVersion: 1, type: 'expense', amountCents: 100, categoryId: 'c', date: '2026-12-01', note: '', createdAt: 1, updatedAt: 1 }
+  const tx = { id: 't1', schemaVersion: 2, type: 'expense', amountCents: 100, categoryId: 'c', date: '2026-12-01', note: '', accountId: null, createdAt: 1, updatedAt: 1 }
 
   it('always includes core collections, deduped', () => {
     expect(backupCollections([C.todoTasks, C.todoTasks])).toEqual([C.coreSettings, C.todoTasks])
@@ -13,7 +13,7 @@ describe('backup', () => {
 
   it('round-trips through JSON', () => {
     const file = buildBackup({ [C.financeTransactions]: [tx] }, 123)
-    expect(file.schemaVersions[C.financeTransactions]).toBe(1)
+    expect(file.schemaVersions[C.financeTransactions]).toBe(2)
     const { data, count, skipped } = parseBackup(JSON.stringify(file), [C.financeTransactions])
     expect(count).toBe(1)
     expect(skipped).toEqual([])

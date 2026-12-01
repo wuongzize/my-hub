@@ -2,7 +2,8 @@ import type { BaseDoc } from './common'
 
 /** 记账模块（moduleId: finance）的数据结构 */
 
-export const FINANCE_TRANSACTION_VERSION = 1
+/** v2：加 accountId（连动资产账户余额） */
+export const FINANCE_TRANSACTION_VERSION = 2
 /** v2：icon 改存线条图标 key；默认类别换成大地色（见 migrations.ts） */
 export const FINANCE_CATEGORY_VERSION = 2
 export const FINANCE_BUDGET_VERSION = 1
@@ -18,6 +19,11 @@ export interface FinanceTransaction extends BaseDoc {
   /** 本地日期 'YYYY-MM-DD'（Asia/Singapore 等设备时区） */
   date: string
   note: string
+  /**
+   * v2：从哪个资产账户付 / 存进哪个账户（assets_accounts 的 id），null = 不连动。
+   * 保存、编辑、删除记录时会用 increment 调整该账户的 balanceCents（见 finance/logic.ts: balanceDeltas）
+   */
+  accountId: string | null
 }
 
 /** users/{uid}/finance_categories/{id} */

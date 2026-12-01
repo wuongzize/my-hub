@@ -39,3 +39,36 @@ describe('TxForm quick add', () => {
     expect(onSubmit).toHaveBeenCalledWith(expect.objectContaining({ amountCents: 800 }))
   })
 })
+
+describe('TxForm 账户', () => {
+  const acc = (id: string, name: string) => ({ id, name, kind: 'cash', currency: 'MYR', balanceCents: 0, balanceAt: 0, note: '', order: 0, archived: false, schemaVersion: 1, createdAt: 0, updatedAt: 0 }) as const
+  const accounts = [acc('cash', '现金'), acc('bank', '银行卡')]
+
+  it('没有账户时不显示；默认「不记」', async () => {
+    localStorage.clear()
+    const onSubmit = vi.fn()
+    const { unmount } = render(<TxForm quick categories={cats} onSubmit={onSubmit} />)
+    expect(screen.queryByRole('radiogroup', { name: '账户' })).toBeNull()
+    unmount()
+    render(<TxForm quick categories={cats} accounts={[...accounts]} onSubmit={onSubmit} />)
+    expect(screen.getByRole('radio', { name: '不记' })).toHaveAttribute('aria-checked', 'true')
+    await userEvent.keyboard('5')
+    await userEvent.click(screen.getByRole('radio', { name: /餐饮/ }))
+    await userEvent.click(screen.getByRole('button', { name: '保存' }))
+    expect(onSubmit).toHaveBeenLastCalledWith(expect.objectContaining({ accountId: null }))
+  })
+
+  it('记住上次用的账户', async () => {
+    localStorage.clear()
+    const onSubmit = vi.fn()
+    const { unmount } = render(<TxForm quick categories={cats} accounts={[...accounts]} onSubmit={onSubmit} />)
+    await userEvent.keyboard('5')
+    await userEvent.click(screen.getByRole('radio', { name: /餐饮/ }))
+    await userEvent.click(screen.getByRole('radio', { name: '银行卡' }))
+    await userEvent.click(screen.getByRole('button', { name: '保存' }))
+    expect(onSubmit).toHaveBeenLastCalledWith(expect.objectContaining({ accountId: 'bank' }))
+    unmount()
+    render(<TxForm quick categories={cats} accounts={[...accounts]} onSubmit={onSubmit} />)
+    expect(screen.getByRole('radio', { name: '银行卡' })).toHaveAttribute('aria-checked', 'true')
+  })
+})
