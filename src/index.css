@@ -1,5 +1,5 @@
 /* =====================================================================
-   my-hub 主题：白色小狐狸 · 暖色手绘风
+   my-hub 主题：玳瑁小猫 · 暖色手绘风
    - 颜色全部是 CSS 变量；深色模式由 <html data-theme="dark"> 切换
    - 「手绘感」来自：不规则圆角 (--wobble*)、深棕描边 (--ink)、错位实色阴影 (--pop)
    - 标题用 ZCOOL KuaiLe（手写感中文），内文用 Nunito + 系统中文字体
@@ -31,15 +31,16 @@
   --safe-b: env(safe-area-inset-bottom, 0px);
   --font-hand: 'ZCOOL KuaiLe', 'Nunito', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   --font-body: 'Nunito', system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
-  /* 九尾狐（深浅色模式共用，像一张贴纸） */
-  --fox-line: #c4948a;
-  --fox-fur: #fffdfb;
-  --fox-shade: #f6e3df;
-  --fox-ear: #f4a7a0;
-  --fox-blush: #f7b0a6;
-  --fox-tip: #f3a48f;
-  --fox-eye: #3d3046;
-  --fox-petal: #f7b9ad;
+  /* 玳瑁小猫 */
+  --cat-line: #4a3426;
+  --cat-fur: #6a4c44;
+  --cat-ginger: #eb9a60;
+  --cat-cream: #f8e2c8;
+  --cat-ear: #f4a7a0;
+  --cat-blush: #f7a39a;
+  --cat-eye: #f4bd4f;
+  --cat-pupil: #2b1e1b;
+  --cat-petal: #f7b9ad;
   color-scheme: light;
   font-family: var(--font-body);
   font-size: 16px;
@@ -49,6 +50,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 :root[data-theme='dark'] {
+  --cat-line: #d8b49a;
   --bg: #221c19;
   --bg-dots: #2c2420;
   --surface: #2d2521;
@@ -118,9 +120,9 @@ a { color: var(--primary-ink); }
   .nav-item.active { background: var(--primary-soft); box-shadow: var(--pop-sm); border: 2px solid var(--ink); padding: 6px 8px; }
   .nav-item.active .nav-icon { background: none; transform: none; }
   .nav-icon { width: 28px; }
-  .nav-fox { margin-top: auto; align-self: center; opacity: 0.95; }
+  .nav-cat { margin-top: auto; align-self: center; opacity: 0.95; }
 }
-@media (max-width: 899px) { .nav-fox { display: none; } }
+@media (max-width: 899px) { .nav-cat { display: none; } }
 
 .page { max-width: 880px; margin: 0 auto; padding: 18px 16px; display: flex; flex-direction: column; gap: 16px; }
 @media (min-width: 900px) { .page { padding: 30px 34px; } }
@@ -131,7 +133,7 @@ a { color: var(--primary-ink); }
 
 /* ===== 首页 ===== */
 .hello { display: flex; align-items: center; gap: 12px; }
-.hello .fox-avatar { flex-shrink: 0; filter: drop-shadow(2px 3px 0 var(--bg-dots)); }
+.hello .cat-avatar { flex-shrink: 0; filter: drop-shadow(2px 3px 0 var(--bg-dots)); }
 .bubble {
   position: relative; background: var(--surface); border: 2px solid var(--ink); border-radius: var(--wobble);
   padding: 8px 14px; box-shadow: var(--pop-sm); font-size: 0.92rem;
@@ -199,8 +201,8 @@ a { color: var(--primary-ink); }
 .center { text-align: center; }
 .error { color: var(--danger); }
 .empty { color: var(--muted); text-align: center; padding: 14px 0; margin: 0; }
-.empty-fox { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0 10px; color: var(--muted); text-align: center; }
-.empty-fox p { margin: 0; }
+.empty-cat { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0 10px; color: var(--muted); text-align: center; }
+.empty-cat p { margin: 0; }
 .income { color: var(--income); }
 .expense { color: var(--expense); }
 .big-number { font-family: 'Nunito', var(--font-body); font-size: 2.1rem; font-weight: 800; letter-spacing: -0.01em; }
@@ -252,9 +254,9 @@ a { color: var(--primary-ink); }
 .login-card { width: min(100%, 360px); display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
 .login-card h1 { font-size: 2.4rem; }
 .login-card .btn-lg { margin-top: 8px; }
-.login-fox { animation: bob 3.2s ease-in-out infinite; transform-origin: bottom center; }
+.login-cat { animation: bob 3.2s ease-in-out infinite; transform-origin: bottom center; }
 @keyframes bob { 50% { transform: translateY(-4px) rotate(-1.5deg); } }
-@media (prefers-reduced-motion: reduce) { .login-fox { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .login-cat { animation: none; } }
 
 input[type='checkbox'].check {
   appearance: none; width: 24px; height: 24px; flex-shrink: 0; cursor: pointer; margin: 0;

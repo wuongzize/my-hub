@@ -1,6 +1,6 @@
 import { useEffect, useState, type ComponentType, type ReactNode } from 'react'
 import { NavLink } from 'react-router-dom'
-import { Fox } from '../components/Fox'
+import { Cat } from '../components/Cat'
 import { GearIcon, HomeIcon } from '../components/icons'
 import { modules } from '../modules/registry'
 
@@ -38,7 +38,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     <div className="shell">
       <nav className="nav" aria-label="主导航">
         <div className="nav-brand">
-          <Fox pose="face" size={34} />
+          <Cat pose="face" size={34} />
           my-hub
         </div>
         {items.map((it) => (
@@ -49,7 +49,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <span className="nav-label">{it.label}</span>
           </NavLink>
         ))}
-        <Fox pose="sit" size={110} className="nav-fox" />
+        <Cat pose="sit" size={110} className="nav-cat" />
       </nav>
       <main className="main">
         {!online && <div className="offline-banner">离线中 · 修改会在恢复网络后自动同步</div>}

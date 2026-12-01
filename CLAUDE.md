@@ -39,8 +39,8 @@ src/
     migrations.ts       # SCHEMAS（每个集合的当前版本与迁移函数）、migrateDoc
     settings.ts finance.ts todo.ts
   layout/AppShell.tsx   # 手机底部导航 / ≥900px 侧边栏（纯 CSS）、离线提示条
-  components/ui.tsx     # PageHeader、Card、Tabs、Modal、ProgressBar、Empty（小狐狸空状态）
-  components/Fox.tsx    # 白色小狐狸吉祥物 SVG；icons.tsx 手绘线条图标
+  components/ui.tsx     # PageHeader、Card、Tabs、Modal、ProgressBar、Empty（小猫空状态）
+  components/Cat.tsx    # 玳瑁小猫吉祥物 SVG；icons.tsx 手绘线条图标
   pages/                # Home（dashboard，渲染各模块卡片）、Settings（主题、备份、登出）、Login
   modules/
     registry.ts         # ★ 模块注册表
@@ -80,11 +80,11 @@ firestore.rules  firestore.indexes.json  firebase.json
 
 备份文件格式：`{ format: 'my-hub-backup', formatVersion: 1, exportedAt, schemaVersions, collections: { <集合>: [{ id, ...data }] } }`。
 
-## 设计风格：白色小狐狸 · 暖色手绘
+## 设计风格：玳瑁小猫 · 暖色手绘
 
 - 颜色全用 `src/index.css` 的 CSS 变量（`--bg` 奶油色、`--primary` 暖橘、`--ink` 深棕描边…），**不要写死颜色**，深色模式才会正确
 - 手绘感：`--wobble` 不规则圆角、2px `--ink` 描边、`--pop` 错位实色阴影、虚线分隔；标题字体 `--font-hand`（ZCOOL KuaiLe），数字用 Nunito
-- 吉祥物 `src/components/Fox.tsx`：`<Fox pose="sit|sleep|face" />`；空状态用 `<Empty>`（自带睡觉小狐狸）
+- 吉祥物 `src/components/Cat.tsx`：`<Cat pose="sit|sleep|face" />`，Q 版玳瑁猫（可可棕底 + 橘斑，左橘右棕分色脸），颜色用 `--cat-*` 变量；空状态用 `<Empty>`（自带睡觉小猫）
 - 导航图标是手绘线条 SVG（`src/components/icons.tsx`），模块用 `NavIcon` 提供；emoji 只用在用户可编辑的内容（类别）里
 - 新 UI 优先复用 `.card` `.btn` `.chip` `.tabs` `.list` `.stat` 等共用 class
 

@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom'
-import { Fox } from '../components/Fox'
+import { Cat } from '../components/Cat'
 import { useAuth } from '../core/auth'
 import { allDashboardCards, modules } from '../modules/registry'
 
-/** 小狐狸的问候语：按时段轮换 */
-function foxSays(hour: number, day: number): string {
+/** 小猫的问候语：按时段轮换 */
+function catSays(hour: number, day: number): string {
   const lines =
     hour < 6
       ? ['夜深了，早点休息哦', '还没睡吗？明天也要加油']
@@ -37,8 +37,8 @@ export function Home() {
         </div>
       </header>
       <div className="hello">
-        <Fox pose="face" size={64} className="fox-avatar" />
-        <div className="bubble">{foxSays(hour, now.getDate())}</div>
+        <Cat pose="face" size={64} className="cat-avatar" />
+        <div className="bubble">{catSays(hour, now.getDate())}</div>
       </div>
       <div className="dashboard">
         {cards.map(({ id, moduleId, Component }) => (
