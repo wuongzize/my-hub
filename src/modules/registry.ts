@@ -1,4 +1,5 @@
 import type { HubModule } from '../core/modules'
+import assets from './assets'
 import finance from './finance'
 import todo from './todo'
 
@@ -7,6 +8,7 @@ import todo from './todo'
  * 为了减少多人在不同 branch 上的合并冲突：每个模块各占一行，按字母顺序排列。
  */
 export const modules: HubModule[] = [
+  assets,
   finance,
   todo,
 ].sort((a, b) => a.navOrder - b.navOrder)

@@ -61,6 +61,7 @@ firestore.rules  firestore.indexes.json  firebase.json
 | --- | --- | --- | --- | --- |
 | `todo` | Todo | `/todo`（今天、`/upcoming`、`/projects`、`/done`） | `todo_tasks`, `todo_projects` | 10 |
 | `finance` | 记账 | `/finance`（记一笔、`/records`、`/stats`、`/budget`、`/categories`） | `finance_transactions`, `finance_categories`, `finance_budgets` | 20 |
+| `assets` | 资产 | `/assets` | `assets_accounts`, `assets_snapshots`, `assets_settings` | 30 |
 
 核心集合：`core_settings`（预留；主题目前存在 localStorage，每台设备各自设定）。
 
@@ -76,6 +77,9 @@ firestore.rules  firestore.indexes.json  firebase.json
   - 完成重复任务 → 当前任务标记完成，并新建下一次（`seriesId` 相同，子任务重置）；下一次日期从原截止日往后推到 ≥ 今天（`todo/logic.ts: nextDueDate`）
   - `reminders`：`{ kind: 'relative', minutesBefore }` 或 `{ kind: 'absolute', at }`，都有 `notifiedAt`。**推送尚未实作**；之后做推送时用 `reminderFireTime()` 算触发时间，发送后写 `notifiedAt`
   - 查询：未完成 `where('completed','==',false)`；已完成 `where('completedAt','>',0) orderBy('completedAt','desc')`（都是单字段索引）
+- `assets_accounts`：`name, kind: bank|cash|stock|fund|ewallet|other|debt, currency: MYR|USD, balanceCents`（原币、负债也存正数）`, balanceAt, note, order, archived`。只记「现在有多少」，不记交易；股票户口填券商 app 的总值
+- `assets_snapshots/{YYYY-MM}`：`month, totalMyrCents, usdMyrE4, lines{accountId: {name,kind,currency,balanceCents,myrCents}}`。余额或汇率变动时自动覆盖当月快照（画每月趋势）
+- `assets_settings/default`：`usdMyrE4`（1 USD = ? RM ×10000）`, fxMode: auto|manual, fxAt`。自动模式每 6 小时从 frankfurter.app（备用 open.er-api.com）抓一次
 - `todo_projects`：`name, color, order, archived`。默认：学业 `proj-study`、LI `proj-li`、游戏 `proj-games`、学习计划 `proj-plan`
 
 备份文件格式：`{ format: 'my-hub-backup', formatVersion: 1, exportedAt, schemaVersions, collections: { <集合>: [{ id, ...data }] } }`。

@@ -5,6 +5,9 @@
  */
 export const COLLECTIONS = {
   coreSettings: 'core_settings',
+  assetsAccounts: 'assets_accounts',
+  assetsSnapshots: 'assets_snapshots',
+  assetsSettings: 'assets_settings',
   financeTransactions: 'finance_transactions',
   financeCategories: 'finance_categories',
   financeBudgets: 'finance_budgets',

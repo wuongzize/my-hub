@@ -1,4 +1,5 @@
 import { COLLECTIONS, type CollectionName } from './collections'
+import { ASSETS_ACCOUNT_VERSION, ASSETS_SETTINGS_VERSION, ASSETS_SNAPSHOT_VERSION } from './assets'
 import { CORE_SETTINGS_VERSION } from './settings'
 import { FINANCE_BUDGET_VERSION, FINANCE_CATEGORY_VERSION, FINANCE_TRANSACTION_VERSION } from './finance'
 import { TODO_PROJECT_VERSION, TODO_TASK_VERSION } from './todo'
@@ -34,6 +35,9 @@ interface CollectionSchema {
  */
 export const SCHEMAS: Record<CollectionName, CollectionSchema> = {
   [COLLECTIONS.coreSettings]: { current: CORE_SETTINGS_VERSION, migrations: {} },
+  [COLLECTIONS.assetsAccounts]: { current: ASSETS_ACCOUNT_VERSION, migrations: {} },
+  [COLLECTIONS.assetsSnapshots]: { current: ASSETS_SNAPSHOT_VERSION, migrations: {} },
+  [COLLECTIONS.assetsSettings]: { current: ASSETS_SETTINGS_VERSION, migrations: {} },
   [COLLECTIONS.financeTransactions]: { current: FINANCE_TRANSACTION_VERSION, migrations: {} },
   [COLLECTIONS.financeCategories]: {
     current: FINANCE_CATEGORY_VERSION,
