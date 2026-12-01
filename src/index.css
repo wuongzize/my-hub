@@ -31,12 +31,15 @@
   --safe-b: env(safe-area-inset-bottom, 0px);
   --font-hand: 'ZCOOL KuaiLe', 'Nunito', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   --font-body: 'Nunito', system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
-  /* 小狐狸 */
-  --fox-line: #4a3426;
-  --fox-fur: #fffdf8;
-  --fox-ear: #f8c6ad;
-  --fox-blush: #f9b4a0;
-  --fox-tip: #f6d4b4;
+  /* 九尾狐（深浅色模式共用，像一张贴纸） */
+  --fox-line: #c4948a;
+  --fox-fur: #fffdfb;
+  --fox-shade: #f6e3df;
+  --fox-ear: #f4a7a0;
+  --fox-blush: #f7b0a6;
+  --fox-tip: #f3a48f;
+  --fox-eye: #3d3046;
+  --fox-petal: #f7b9ad;
   color-scheme: light;
   font-family: var(--font-body);
   font-size: 16px;
@@ -64,11 +67,6 @@
   --warn: #e9b85e;
   --income: #8dbb7d;
   --expense: #ef8a76;
-  --fox-line: #3a2a22;
-  --fox-fur: #fff8ee;
-  --fox-ear: #f6b99a;
-  --fox-blush: #f7a58a;
-  --fox-tip: #f3c9a2;
   color-scheme: dark;
 }
 
