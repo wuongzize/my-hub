@@ -13,30 +13,18 @@
 
 ## 一次性设置（照顺序做）
 
-### 1. 建立 Firebase 项目
+### 1. Firebase 项目（已完成）
 
-1. 到 [Firebase 控制台](https://console.firebase.google.com/) 新建项目（Google Analytics 可以不开）。
-2. **Authentication** → 开始使用 → 登录方式 → 启用 **Google**。
-3. **Authentication → 设置 → 已获授权的网域**：加入 `wuongzize.github.io`（`localhost` 默认已有）。
-4. **Firestore Database** → 建立数据库 → 选离你近的位置（例如 `asia-southeast1` 新加坡）→ 用「正式环境模式」。
-5. **项目设置 → 一般 → 你的应用** → 新增 Web 应用（`</>` 图标）→ 复制 `firebaseConfig` 里的六个值。
+Firebase 项目 **my-hub-3412e** 已经建好（Spark 免费方案，Firestore 位置 `asia-southeast1` 新加坡）：
+- Authentication：已启用 Google 登录；已获授权的网域已加入 `wuongzize.github.io`
+- Firestore：已建立（正式环境模式），并已发布 [`firestore.rules`](firestore.rules)
+- Web 应用配置放在 [`.env.production`](.env.production)。Firebase 的 web 配置本来就会出现在前端代码里，不算机密；真正保护数据的是安全规则
 
-### 2. 把 Firebase 配置填进 GitHub Secrets
+控制台：https://console.firebase.google.com/project/my-hub-3412e
 
-repo → **Settings → Secrets and variables → Actions → New repository secret**，逐个新增：
+> 要换成另一个 Firebase 项目：改 `.env.production` 和 `.firebaserc` 里的 `prod`，再照下面第 3 步部署规则。
 
-| Secret 名称 | 对应 firebaseConfig |
-| --- | --- |
-| `VITE_FIREBASE_API_KEY` | `apiKey` |
-| `VITE_FIREBASE_AUTH_DOMAIN` | `authDomain` |
-| `VITE_FIREBASE_PROJECT_ID` | `projectId` |
-| `VITE_FIREBASE_STORAGE_BUCKET` | `storageBucket` |
-| `VITE_FIREBASE_MESSAGING_SENDER_ID` | `messagingSenderId` |
-| `VITE_FIREBASE_APP_ID` | `appId` |
-
-> Firebase 的 web 配置本来就会出现在前端代码里，不算机密；真正保护数据的是下面的安全规则。放在 Secrets 只是为了不写死在 repo 里。
-
-### 3. 启用 GitHub Pages
+### 2. 启用 GitHub Pages
 
 1. repo → **Settings → Pages** → **Build and deployment → Source** 选 **GitHub Actions**。
 2. 到 **Actions** 分页 → 「Deploy to GitHub Pages」→ **Run workflow**（之后每次 push 到 `main` 都会自动部署）。
@@ -44,22 +32,21 @@ repo → **Settings → Secrets and variables → Actions → New repository sec
 
 > 免费帐号的 GitHub Pages 只支持 public repo。
 
-### 4. 部署 Firestore 安全规则
+### 3. 修改安全规则后重新部署
 
-规则在 [`firestore.rules`](firestore.rules)：所有数据都放在 `users/{uid}/` 底下，只有本人能读写，其它路径一律拒绝。
+规则在 [`firestore.rules`](firestore.rules)：所有数据都放在 `users/{uid}/` 底下，只有本人能读写，其它路径一律拒绝。改了之后：
 
 ```bash
 npm install
-npx firebase login                         # 第一次需要登录
-npx firebase use --add                     # 选你的 Firebase 项目，alias 打 prod
-npm run deploy:rules                       # = firebase deploy --only firestore:rules,firestore:indexes
+npx firebase login         # 第一次需要登录
+npm run deploy:rules       # = firebase deploy --project prod --only firestore:rules,firestore:indexes
 ```
 
 也可以直接把 `firestore.rules` 的内容贴到 Firebase 控制台 → Firestore → 规则 → 发布。
 
 想再锁紧到「只有我的 Google 帐号能用」：在规则的 `isOwner` 里加上 `&& request.auth.token.email == '你的邮箱'`。
 
-### 5. 安装到手机
+### 4. 安装到手机
 
 用手机浏览器打开网址 → 登录 →
 - Android Chrome：菜单 →「安装应用 / 加到主屏幕」
@@ -76,8 +63,8 @@ npm install
 npm run emulators          # 终端 1：启动 Auth + Firestore 模拟器（需要 Java 11+）
 npm run dev:emu            # 终端 2：打开 http://localhost:5173 ，点「模拟器测试登录」
 
-# B. 连真实 Firebase
-cp .env.example .env.local # 填入 firebaseConfig
+# B. 本地连真实 Firebase（dev 模式不读 .env.production，所以复制一份）
+cp .env.production .env.local
 npm run dev
 ```
 
