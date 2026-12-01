@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Card } from '../../../components/ui'
+import { Card, Empty } from '../../../components/ui'
 import { useUid } from '../../../core/auth'
 import { addMonthsToMonth, currentMonth, monthOf } from '../../../core/dates'
 import { formatRM } from '../../../core/money'
@@ -66,7 +66,7 @@ export function Overview() {
         </p>
       </Card>
       <Card title="最近记录" action={<Link to="/finance/records">全部 ›</Link>}>
-        {recent.length ? <TxList txs={recent} categories={categories} /> : <p className="empty">这个月还没有记录</p>}
+        {recent.length ? <TxList txs={recent} categories={categories} /> : <Empty>这个月还没有记录，记第一笔吧</Empty>}
       </Card>
     </>
   )

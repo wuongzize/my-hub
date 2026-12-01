@@ -41,7 +41,7 @@ export function TaskItem({
         <span className="task-meta small">
           {showDate && task.dueDate && (
             <span className={overdue ? 'expense' : 'muted'}>
-              📅 {friendlyDate(task.dueDate)}
+              {friendlyDate(task.dueDate)}
               {task.dueTime && ` ${task.dueTime}`}
             </span>
           )}

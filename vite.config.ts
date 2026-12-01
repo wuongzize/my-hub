@@ -19,8 +19,8 @@ export default defineConfig({
         short_name: 'my-hub',
         description: '个人管理：记账、待办',
         lang: 'zh-CN',
-        theme_color: '#4f46e5',
-        background_color: '#0f172a',
+        theme_color: '#fbf3e7',
+        background_color: '#fbf3e7',
         display: 'standalone',
         start_url: base,
         scope: base,
@@ -35,6 +35,14 @@ export default defineConfig({
         navigateFallback: 'index.html',
         // Firebase 自己处理离线数据，不缓存它的请求
         navigateFallbackDenylist: [/^\/__/],
+        // Google Fonts 缓存起来，离线也有手写字体
+        runtimeCaching: [
+          {
+            urlPattern: /^https:\/\/fonts\.(googleapis|gstatic)\.com\/.*/,
+            handler: 'StaleWhileRevalidate',
+            options: { cacheName: 'google-fonts', expiration: { maxEntries: 60, maxAgeSeconds: 60 * 60 * 24 * 365 } },
+          },
+        ],
       },
     }),
   ],

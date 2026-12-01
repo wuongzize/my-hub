@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react'
+import { Fox } from './Fox'
 
 /** 共享 UI 小组件。模块请优先复用这里和 index.css 里的样式类，保持外观一致。 */
 
@@ -84,8 +85,15 @@ export function Modal({ title, onClose, children }: { title: string; onClose: ()
   )
 }
 
-export function Empty({ children }: { children: ReactNode }) {
-  return <p className="empty">{children}</p>
+/** 空状态：一只睡觉的小狐狸 + 文字 */
+export function Empty({ children, fox = true, size = 130 }: { children: ReactNode; fox?: boolean; size?: number }) {
+  if (!fox) return <p className="empty">{children}</p>
+  return (
+    <div className="empty-fox">
+      <Fox pose="sleep" size={size} />
+      <p>{children}</p>
+    </div>
+  )
 }
 
 export function ProgressBar({ ratio, warnRatio = 0.8 }: { ratio: number; warnRatio?: number }) {

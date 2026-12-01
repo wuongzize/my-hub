@@ -1,11 +1,14 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useState, type ComponentType, type ReactNode } from 'react'
 import { NavLink } from 'react-router-dom'
+import { Fox } from '../components/Fox'
+import { GearIcon, HomeIcon } from '../components/icons'
 import { modules } from '../modules/registry'
 
 interface NavItem {
   to: string
   label: string
-  icon: string
+  Icon?: ComponentType
+  emoji?: string
 }
 
 function useOnline() {
@@ -27,22 +30,26 @@ function useOnline() {
 export function AppShell({ children }: { children: ReactNode }) {
   const online = useOnline()
   const items: NavItem[] = [
-    { to: '/', label: '首页', icon: '🏠' },
-    ...modules.map((m) => ({ to: m.path, label: m.title, icon: m.icon })),
-    { to: '/settings', label: '设置', icon: '⚙️' },
+    { to: '/', label: '首页', Icon: HomeIcon },
+    ...modules.map((m) => ({ to: m.path, label: m.title, Icon: m.NavIcon, emoji: m.icon })),
+    { to: '/settings', label: '设置', Icon: GearIcon },
   ]
   return (
     <div className="shell">
       <nav className="nav" aria-label="主导航">
-        <div className="nav-brand">my-hub</div>
+        <div className="nav-brand">
+          <Fox pose="face" size={34} />
+          my-hub
+        </div>
         {items.map((it) => (
           <NavLink key={it.to} to={it.to} end={it.to === '/'} className="nav-item">
             <span className="nav-icon" aria-hidden>
-              {it.icon}
+              {it.Icon ? <it.Icon /> : it.emoji}
             </span>
             <span className="nav-label">{it.label}</span>
           </NavLink>
         ))}
+        <Fox pose="sit" size={110} className="nav-fox" />
       </nav>
       <main className="main">
         {!online && <div className="offline-banner">离线中 · 修改会在恢复网络后自动同步</div>}

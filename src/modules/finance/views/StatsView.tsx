@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Bar, BarChart, CartesianGrid, Cell, Legend, Line, LineChart, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
-import { Card } from '../../../components/ui'
+import { Card, Empty } from '../../../components/ui'
 import { addMonthsToMonth, currentMonth } from '../../../core/dates'
 import { formatRM } from '../../../core/money'
 import { MonthPicker } from '../components'
@@ -90,7 +90,7 @@ export function StatsView() {
             </ul>
           </>
         ) : (
-          <p className="empty">这个月没有支出</p>
+          <Empty>这个月没有支出</Empty>
         )}
       </Card>
       <Card title="近 6 个月趋势">

@@ -18,8 +18,8 @@ test('布局、深色模式、全局备份导出/导入', async ({ page }, info)
   }
 
   // dashboard 卡片
-  await expect(page.getByText('✅ 今天的 Todo')).toBeVisible()
-  await expect(page.getByText('💰 本月支出')).toBeVisible()
+  await expect(page.getByText('今天的 Todo')).toBeVisible()
+  await expect(page.getByText('本月支出')).toBeVisible()
 
   // 先记一笔，让备份有数据
   await nav(page, '记账').click()

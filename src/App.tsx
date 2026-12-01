@@ -1,5 +1,6 @@
 import { Suspense } from 'react'
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { Fox } from './components/Fox'
 import { AuthProvider, useAuth } from './core/auth'
 import { isConfigured } from './core/firebase'
 import { Toaster } from './core/toast'
@@ -12,7 +13,12 @@ import { Settings } from './pages/Settings'
 function Gate() {
   const { user, loading } = useAuth()
   if (!isConfigured) return <ConfigMissing />
-  if (loading) return <div className="splash">my-hub</div>
+  if (loading)
+    return (
+      <div className="splash">
+        <Fox pose="face" size={96} title="载入中" />
+      </div>
+    )
   if (!user) return <Login />
   return (
     <AppShell>

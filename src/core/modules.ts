@@ -10,8 +10,10 @@ export interface HubModule {
   id: string
   /** 显示名称（导航、标题），例如 '记账' */
   title: string
-  /** 导航图标，一个 emoji */
+  /** 备用图标，一个 emoji（没有 NavIcon 时使用） */
   icon: string
+  /** 手绘风线条图标组件（推荐，见 src/components/icons.tsx），颜色跟随 currentColor */
+  NavIcon?: ComponentType
   /** 路由前缀，例如 '/finance'。模块页面挂在 `${path}/*`，内部可再用 <Routes> 分子页面 */
   path: string
   /** 导航排序，小的在前 */

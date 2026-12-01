@@ -33,7 +33,7 @@ test('Todo：新增、项目、优先级、子任务、重复任务、各视图'
   // 完成重复任务 → 自动建立明天的
   await item.getByRole('checkbox').click()
   await expect(page.getByText('🔁 下一次：明天')).toBeVisible()
-  await expect(page.getByText('今天没有任务 🎉')).toBeVisible()
+  await expect(page.getByText('今天没有任务，休息一下吧')).toBeVisible()
 
   await page.getByRole('link', { name: '即将到期' }).click()
   await expect(page.getByRole('heading', { name: '明天' })).toBeVisible()
@@ -68,5 +68,5 @@ test('Todo：新增、项目、优先级、子任务、重复任务、各视图'
 
   // 首页卡片
   await nav(page, '首页').click()
-  await expect(page.getByText('✅ 今天的 Todo')).toBeVisible()
+  await expect(page.getByText('今天的 Todo')).toBeVisible()
 })

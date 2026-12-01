@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { NavLink, Route, Routes } from 'react-router-dom'
-import { Card, PageHeader } from '../../components/ui'
+import { Card, PageHeader, Empty } from '../../components/ui'
 import { useUid } from '../../core/auth'
 import { addDays, friendlyDate, todayStr } from '../../core/dates'
 import type { NewDoc, TodoProject, TodoTask } from '../../schema'
@@ -67,7 +67,7 @@ function TodayView({ open, projects, onOpen, onNew }: ViewProps) {
           <TaskList tasks={overdue} projects={projects} onOpen={onOpen} />
         </Card>
       )}
-      <Card title={`今天 · ${friendlyDate(today)}`}>{due.length ? <TaskList tasks={due} projects={projects} onOpen={onOpen} showDate={false} /> : <p className="empty">今天没有任务 🎉</p>}</Card>
+      <Card title={`今天 · ${friendlyDate(today)}`}>{due.length ? <TaskList tasks={due} projects={projects} onOpen={onOpen} showDate={false} /> : <Empty>今天没有任务，休息一下吧</Empty>}</Card>
     </>
   )
 }
@@ -90,7 +90,7 @@ function UpcomingView({ open, projects, onOpen, onNew }: ViewProps) {
             </div>
           ))
         ) : (
-          <p className="empty">没有即将到期的任务</p>
+          <Empty>没有即将到期的任务</Empty>
         )}
       </Card>
       {nodate.length > 0 && (
@@ -183,7 +183,7 @@ function DoneView({ projects, onOpen }: Omit<ViewProps, 'open' | 'onNew'>) {
           </div>
         ))
       ) : (
-        <p className="empty">还没有完成的任务</p>
+        <Empty>还没有完成的任务</Empty>
       )}
     </Card>
   )

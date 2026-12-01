@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { Fox } from '../components/Fox'
 import { Card, PageHeader } from '../components/ui'
 import { signOut, useAuth, useUid } from '../core/auth'
 import { backupCollections, exportAll, importAll, parseBackup } from '../core/backup'
@@ -95,7 +96,10 @@ export function Settings() {
           登出
         </button>
       </Card>
-      <p className="muted small center">my-hub · {__APP_VERSION__}</p>
+      <div className="empty-fox small">
+        <Fox pose="sleep" size={120} />
+        <p>my-hub · {__APP_VERSION__}</p>
+      </div>
     </div>
   )
 }
