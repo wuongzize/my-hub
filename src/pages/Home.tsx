@@ -1,10 +1,9 @@
 import { Link } from 'react-router-dom'
-import { Cat } from '../components/Cat'
 import { useAuth } from '../core/auth'
 import { allDashboardCards, modules } from '../modules/registry'
 
-/** 小猫的问候语：按时段轮换 */
-function catSays(hour: number, day: number): string {
+/** 每日一句：按时段轮换 */
+function dailyLine(hour: number, day: number): string {
   const lines =
     hour < 6
       ? ['夜深了，早点休息哦', '还没睡吗？明天也要加油']
@@ -37,8 +36,7 @@ export function Home() {
         </div>
       </header>
       <div className="hello">
-        <Cat pose="face" size={64} className="cat-avatar" />
-        <div className="bubble">{catSays(hour, now.getDate())}</div>
+        <div className="bubble">{dailyLine(hour, now.getDate())}</div>
       </div>
       <div className="dashboard">
         {cards.map(({ id, moduleId, Component }) => (

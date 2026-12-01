@@ -111,5 +111,5 @@ export const modules: HubModule[] = [
 - [ ] 若用到「范围查询 + 排序不同字段」的复合查询，在 `firestore.indexes.json` 加索引
 - [ ] 在 `tests/e2e/` 加一个主要流程的测试
 - [ ] 在 `CLAUDE.md` 的「模块一览」加一行
-- [ ] 手机宽度（390px）和深色模式下看过；外观照 CLAUDE.md「设计风格」（用 index.css 的共用 class、CSS 变量，空状态用 `<Empty>` 小猫）
+- [ ] 手机宽度（390px）和深色模式下看过；外观照 CLAUDE.md「设计风格」（用 index.css 的共用 class、CSS 变量，空状态用 `<Empty>`）
 - [ ] 底部导航超过 5～6 项会变窄/可横向滚动；模块很多时考虑调整 `navOrder`

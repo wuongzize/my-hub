@@ -1,6 +1,6 @@
 import { Suspense } from 'react'
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom'
-import { Cat } from './components/Cat'
+import { Logo } from './components/Logo'
 import { AuthProvider, useAuth } from './core/auth'
 import { isConfigured } from './core/firebase'
 import { Toaster } from './core/toast'
@@ -16,7 +16,7 @@ function Gate() {
   if (loading)
     return (
       <div className="splash">
-        <Cat pose="face" size={96} title="载入中" />
+        <Logo size={72} className="splash-logo" />
       </div>
     )
   if (!user) return <Login />

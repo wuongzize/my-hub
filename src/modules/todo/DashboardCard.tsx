@@ -25,7 +25,7 @@ export function TodoDashboardCard() {
           ))}
         </ul>
       ) : (
-        <Empty size={110}>今天没有任务，休息一下吧</Empty>
+        <Empty>今天没有任务，休息一下吧</Empty>
       )}
       {list.length > 6 && <Link to="/todo" className="small">还有 {list.length - 6} 个…</Link>}
       {next && <div className="small muted">接下来：{next.items[0].title}（{next.date.slice(5).replace('-', '/')}）</div>}

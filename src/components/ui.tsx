@@ -1,5 +1,4 @@
 import { useEffect, useRef, type ReactNode } from 'react'
-import { Cat } from './Cat'
 
 /** 共享 UI 小组件。模块请优先复用这里和 index.css 里的样式类，保持外观一致。 */
 
@@ -85,15 +84,9 @@ export function Modal({ title, onClose, children }: { title: string; onClose: ()
   )
 }
 
-/** 空状态：一只睡觉的小猫 + 文字 */
-export function Empty({ children, cat = true, size = 130 }: { children: ReactNode; cat?: boolean; size?: number }) {
-  if (!cat) return <p className="empty">{children}</p>
-  return (
-    <div className="empty-cat">
-      <Cat pose="sleep" size={size} />
-      <p>{children}</p>
-    </div>
-  )
+/** 空状态：一行淡色文字 */
+export function Empty({ children }: { children: ReactNode }) {
+  return <p className="empty">{children}</p>
 }
 
 export function ProgressBar({ ratio, warnRatio = 0.8 }: { ratio: number; warnRatio?: number }) {

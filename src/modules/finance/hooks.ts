@@ -1,7 +1,7 @@
 import { where } from 'firebase/firestore'
 import { useEffect } from 'react'
 import { useUid } from '../../core/auth'
-import { createDoc, useCollection, useDocument } from '../../core/db'
+import { seedDocs, useCollection, useDocument } from '../../core/db'
 import { monthRange } from '../../core/dates'
 import {
   COLLECTIONS,
@@ -21,7 +21,7 @@ export function useCategories() {
   const needsSeed = !state.loading && !state.fromCache && state.data.length === 0
   useEffect(() => {
     if (!needsSeed) return
-    for (const { id, ...cat } of DEFAULT_CATEGORIES) createDoc<FinanceCategory>(uid, C.financeCategories, cat, id)
+    seedDocs<FinanceCategory>(uid, C.financeCategories, DEFAULT_CATEGORIES)
   }, [needsSeed, uid])
   const data = [...state.data].sort((a, b) => a.order - b.order || a.name.localeCompare(b.name))
   return { ...state, data }
