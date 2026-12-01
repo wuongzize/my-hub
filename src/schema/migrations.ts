@@ -1,7 +1,7 @@
 import { COLLECTIONS, type CollectionName } from './collections'
+import { ASSETS_ACCOUNT_VERSION, ASSETS_SETTINGS_VERSION, ASSETS_SNAPSHOT_VERSION } from './assets'
 import { CORE_SETTINGS_VERSION } from './settings'
 import { FINANCE_BUDGET_VERSION, FINANCE_CATEGORY_VERSION, FINANCE_TRANSACTION_VERSION } from './finance'
-import { STOCKS_QUOTE_VERSION, STOCKS_SETTINGS_VERSION, STOCKS_TRADE_VERSION } from './stocks'
 import { TODO_PROJECT_VERSION, TODO_TASK_VERSION } from './todo'
 
 type RawDoc = Record<string, unknown>
@@ -35,15 +35,15 @@ interface CollectionSchema {
  */
 export const SCHEMAS: Record<CollectionName, CollectionSchema> = {
   [COLLECTIONS.coreSettings]: { current: CORE_SETTINGS_VERSION, migrations: {} },
+  [COLLECTIONS.assetsAccounts]: { current: ASSETS_ACCOUNT_VERSION, migrations: {} },
+  [COLLECTIONS.assetsSnapshots]: { current: ASSETS_SNAPSHOT_VERSION, migrations: {} },
+  [COLLECTIONS.assetsSettings]: { current: ASSETS_SETTINGS_VERSION, migrations: {} },
   [COLLECTIONS.financeTransactions]: { current: FINANCE_TRANSACTION_VERSION, migrations: {} },
   [COLLECTIONS.financeCategories]: {
     current: FINANCE_CATEGORY_VERSION,
     migrations: { 1: (d) => ({ ...d, icon: iconKey(d.icon), color: earthy(d.color) }) },
   },
   [COLLECTIONS.financeBudgets]: { current: FINANCE_BUDGET_VERSION, migrations: {} },
-  [COLLECTIONS.stocksTrades]: { current: STOCKS_TRADE_VERSION, migrations: {} },
-  [COLLECTIONS.stocksQuotes]: { current: STOCKS_QUOTE_VERSION, migrations: {} },
-  [COLLECTIONS.stocksSettings]: { current: STOCKS_SETTINGS_VERSION, migrations: {} },
   [COLLECTIONS.todoTasks]: { current: TODO_TASK_VERSION, migrations: {} },
   [COLLECTIONS.todoProjects]: {
     current: TODO_PROJECT_VERSION,
