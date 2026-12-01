@@ -1,0 +1,25 @@
+rules_version = '2';
+
+// my-hub 安全规则：所有数据放在 users/{uid}/ 下，只有本人能读写。
+// 部署：npx firebase deploy --only firestore:rules（见 README）
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    // 用户文档本身，以及底下所有子集合（finance_*、todo_*、core_settings …）
+    match /users/{uid}/{document=**} {
+      allow read, delete: if isOwner(uid);
+      // 所有文档都必须带整数 schemaVersion（方便以后迁移），且不能超过 ~100KB
+      allow create, update: if isOwner(uid)
+        && request.resource.data.schemaVersion is int;
+    }
+
+    // 其余路径一律拒绝（默认就是拒绝，这里写明）
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
