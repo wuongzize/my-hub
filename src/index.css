@@ -277,3 +277,12 @@ input[type='checkbox'].check:checked::after { content: ''; width: 6px; height: 1
   background: var(--surface); border: 2px dashed var(--border); border-radius: var(--wobble-sm);
 }
 .icon-pick.active { color: var(--primary-contrast); background: var(--primary); border: 2px solid var(--ink); box-shadow: var(--pop-sm); }
+
+/* ===== 学习（GitHub 提交） ===== */
+.heatmap-scroll { overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+.heatmap-label { font-size: 9px; fill: var(--muted); font-weight: 700; }
+.week-bars { display: flex; align-items: flex-end; gap: 4px; height: 140px; padding-top: 4px; }
+.week-bar { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 3px; }
+.week-bar-fill { width: 100%; max-width: 30px; min-height: 2px; background: var(--primary); border: 2px solid var(--ink); border-bottom-width: 0; border-radius: 8px 10px 0 0 / 8px 6px 0 0; box-sizing: border-box; }
+.week-bar-num { font-size: 0.72rem; font-weight: 800; font-family: 'Nunito', var(--font-body); }
+.week-bar-label { font-size: 0.64rem; color: var(--muted); white-space: nowrap; }

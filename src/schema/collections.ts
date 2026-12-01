@@ -11,6 +11,7 @@ export const COLLECTIONS = {
   financeTransactions: 'finance_transactions',
   financeCategories: 'finance_categories',
   financeBudgets: 'finance_budgets',
+  studySettings: 'study_settings',
   todoTasks: 'todo_tasks',
   todoProjects: 'todo_projects',
 } as const
