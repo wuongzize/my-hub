@@ -2,6 +2,7 @@ import { COLLECTIONS, type CollectionName } from './collections'
 import { ASSETS_ACCOUNT_VERSION, ASSETS_SETTINGS_VERSION, ASSETS_SNAPSHOT_VERSION } from './assets'
 import { CORE_SETTINGS_VERSION } from './settings'
 import { FINANCE_BUDGET_VERSION, FINANCE_CATEGORY_VERSION, FINANCE_TRANSACTION_VERSION } from './finance'
+import { STUDY_SETTINGS_VERSION } from './study'
 import { TODO_PROJECT_VERSION, TODO_TASK_VERSION } from './todo'
 
 type RawDoc = Record<string, unknown>
@@ -44,6 +45,7 @@ export const SCHEMAS: Record<CollectionName, CollectionSchema> = {
     migrations: { 1: (d) => ({ ...d, icon: iconKey(d.icon), color: earthy(d.color) }) },
   },
   [COLLECTIONS.financeBudgets]: { current: FINANCE_BUDGET_VERSION, migrations: {} },
+  [COLLECTIONS.studySettings]: { current: STUDY_SETTINGS_VERSION, migrations: {} },
   [COLLECTIONS.todoTasks]: { current: TODO_TASK_VERSION, migrations: {} },
   [COLLECTIONS.todoProjects]: {
     current: TODO_PROJECT_VERSION,

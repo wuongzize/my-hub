@@ -60,6 +60,7 @@ firestore.rules  firestore.indexes.json  firebase.json
 | id | 名称 | 路由 | 集合 | navOrder |
 | --- | --- | --- | --- | --- |
 | `todo` | Todo | `/todo`（今天、`/upcoming`、`/projects`、`/done`） | `todo_tasks`, `todo_projects` | 10 |
+| `study` | 学习 | `/study`（GitHub 提交热力图、连续天数、每周次数） | `study_settings` | 15 |
 | `finance` | 记账 | `/finance`（记一笔、`/records`、`/stats`、`/budget`、`/categories`） | `finance_transactions`, `finance_categories`, `finance_budgets` | 20 |
 | `assets` | 资产 | `/assets` | `assets_accounts`, `assets_snapshots`, `assets_settings` | 30 |
 
@@ -80,6 +81,7 @@ firestore.rules  firestore.indexes.json  firebase.json
 - `assets_accounts`：`name, kind: bank|cash|stock|fund|ewallet|other|debt, currency: MYR|USD, balanceCents`（原币、负债也存正数）`, balanceAt, note, order, archived`。只记「现在有多少」，不记交易；股票户口填券商 app 的总值
 - `assets_snapshots/{YYYY-MM}`：`month, totalMyrCents, usdMyrE4, lines{accountId: {name,kind,currency,balanceCents,myrCents}}`。余额或汇率变动时自动覆盖当月快照（画每月趋势）
 - `assets_settings/default`：`usdMyrE4`（1 USD = ? RM ×10000）`, fxMode: auto|manual, fxAt`。自动模式每 6 小时从 frankfurter.app（备用 open.er-api.com）抓一次
+- `study_settings/default`：`githubLogin`（默认 wuongzize）`, weeklyGoalDays`（默认 5）。提交数据**不存 Firestore**：每 30 分钟从 GitHub 抓一次、缓存在 localStorage。来源：贡献图 `github-contributions-api.jogruber.de`（第三方，同个人主页绿格子，含已公开的私有贡献数）+ GitHub 提交搜索 API（最近提交，只有公开仓库；贡献图失败时用它算热力图）
 - `todo_projects`：`name, color, order, archived`。默认：学业 `proj-study`、LI `proj-li`、游戏 `proj-games`、学习计划 `proj-plan`
 
 备份文件格式：`{ format: 'my-hub-backup', formatVersion: 1, exportedAt, schemaVersions, collections: { <集合>: [{ id, ...data }] } }`。
