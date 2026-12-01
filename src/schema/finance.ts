@@ -1,0 +1,45 @@
+import type { BaseDoc } from './common'
+
+/** 记账模块（moduleId: finance）的数据结构 */
+
+export const FINANCE_TRANSACTION_VERSION = 1
+export const FINANCE_CATEGORY_VERSION = 1
+export const FINANCE_BUDGET_VERSION = 1
+
+export type TxType = 'expense' | 'income'
+
+/** users/{uid}/finance_transactions/{id} */
+export interface FinanceTransaction extends BaseDoc {
+  type: TxType
+  /** 金额，整数「分」，永远为正数；收入/支出由 type 决定。RM 12.50 → 1250 */
+  amountCents: number
+  categoryId: string
+  /** 本地日期 'YYYY-MM-DD'（Asia/Singapore 等设备时区） */
+  date: string
+  note: string
+}
+
+/** users/{uid}/finance_categories/{id} */
+export interface FinanceCategory extends BaseDoc {
+  name: string
+  type: TxType
+  /** 一个 emoji */
+  icon: string
+  /** CSS 颜色，用于图表 */
+  color: string
+  order: number
+  /** 归档后不再出现在快速记账里，但旧记录仍可显示 */
+  archived: boolean
+}
+
+/** users/{uid}/finance_budgets/default —— 每月重复使用的预算设置 */
+export interface FinanceBudget extends BaseDoc {
+  /** 每月总支出预算（分），null = 不设 */
+  monthlyCents: number | null
+  /** 各类别每月预算（分），key = categoryId */
+  byCategory: Record<string, number>
+  /** 用到多少比例时开始提醒（0~1），默认 0.8 */
+  warnRatio: number
+}
+
+export const FINANCE_BUDGET_DOC_ID = 'default'
