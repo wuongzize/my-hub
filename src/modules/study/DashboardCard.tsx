@@ -17,7 +17,7 @@ export function StudyDashboardCard() {
   const week = weekStats(cal, today)
   const level = levelScale(cal)
   return (
-    <Card title={<><StudyIcon /> 学习</>} action={<Link to="/study">详情 ›</Link>}>
+    <Card title={<><StudyIcon /> GitHub 学习</>} action={<Link to="/study/github">详情 ›</Link>}>
       {!data ? (
         <p className="small muted" style={{ margin: 0 }}>
           {loading ? '正在读取 GitHub…' : error ? `读不到 GitHub：${error}` : '还没有数据'}

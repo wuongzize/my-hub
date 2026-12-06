@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useSyncExternalStore } from 'react'
-import { useDocument } from '../../core/db'
-import { COLLECTIONS, STUDY_SETTINGS_DOC_ID, type StudySettings } from '../../schema'
+import { useUid } from '../../core/auth'
+import { seedDocs, useCollection, useDocument } from '../../core/db'
+import { COLLECTIONS, DEFAULT_STUDY_PLAN_ID, STUDY_SETTINGS_DOC_ID, type StudyPlan, type StudySettings } from '../../schema'
+import { DEFAULT_PLAN_GOAL, activePlan, defaultLinuxLessons } from './plan'
 import {
   DEFAULT_GITHUB_LOGIN,
   DEFAULT_WEEKLY_GOAL,
@@ -20,6 +22,21 @@ export function useStudySettings() {
     login: s.data?.githubLogin || DEFAULT_GITHUB_LOGIN,
     weeklyGoal: s.data?.weeklyGoalDays ?? DEFAULT_WEEKLY_GOAL,
   }
+}
+
+/** 当前的课程计划（第一个未封存的）。服务器确认没有任何计划时，建立默认的 Linux 计划。 */
+export function useStudyPlan() {
+  const uid = useUid()
+  const state = useCollection<StudyPlan>(COLLECTIONS.studyPlans)
+  const needsSeed = !state.loading && !state.fromCache && state.data.length === 0
+  useEffect(() => {
+    if (!needsSeed) return
+    seedDocs<StudyPlan>(uid, COLLECTIONS.studyPlans, [
+      { id: DEFAULT_STUDY_PLAN_ID, name: 'Linux 计划', weeklyGoal: DEFAULT_PLAN_GOAL, lessons: defaultLinuxLessons(), order: 0, archived: false },
+    ])
+  }, [needsSeed, uid])
+  const plan = activePlan(state.data)
+  return { plan, loading: state.loading || (needsSeed && !plan) }
 }
 
 // ---- GitHub 数据：抓下来只缓存在本机（localStorage），首页卡片和页面共用同一份 ----

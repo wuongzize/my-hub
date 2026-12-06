@@ -1,0 +1,37 @@
+name: 学习提醒推送
+
+# 每天 18:30（Asia/Singapore = UTC+8）推送「本周 X/4 课」提醒。
+# GitHub 的定时任务常常晚几分钟到十几分钟，所以 18:05 就启动，脚本会等到 18:30 再发。
+# 需要 repo secret：FIREBASE_SERVICE_ACCOUNT（设置方法见 docs/PUSH.md）；没设就自动跳过。
+on:
+  schedule:
+    - cron: '5 10 * * *' # 10:05 UTC = 18:05 SGT
+  workflow_dispatch:
+    inputs:
+      force:
+        description: '马上发送（今天已发过也再发一次）'
+        type: boolean
+        default: true
+
+concurrency:
+  group: study-push
+  cancel-in-progress: false
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: 发送提醒
+        run: npx tsx scripts/study-push.ts
+        env:
+          TZ: Asia/Singapore
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          SEND_AT: ${{ github.event_name == 'schedule' && '18:30' || '' }}
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force && 'true' || 'false' }}
