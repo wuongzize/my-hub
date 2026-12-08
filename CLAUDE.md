@@ -60,11 +60,11 @@ firestore.rules  firestore.indexes.json  firebase.json
 | id | 名称 | 路由 | 集合 | navOrder |
 | --- | --- | --- | --- | --- |
 | `todo` | Todo | `/todo`（今天、`/upcoming`、`/projects`、`/done`） | `todo_tasks`, `todo_projects` | 10 |
-| `study` | 学习 | `/study`（GitHub 提交热力图、连续天数、每周次数） | `study_settings` | 15 |
+| `study` | 学习 | `/study`（课程进度：每周目标、课程清单、18:30 推送）、`/study/github`（GitHub 提交热力图、连续天数） | `study_plans`, `study_settings` | 15 |
 | `finance` | 记账 | `/finance`（记一笔、`/records`、`/stats`、`/budget`、`/categories`） | `finance_transactions`, `finance_categories`, `finance_budgets` | 20 |
 | `assets` | 资产 | `/assets` | `assets_accounts`, `assets_snapshots`, `assets_settings` | 30 |
 
-核心集合：`core_settings`（预留；主题目前存在 localStorage，每台设备各自设定）。
+核心集合：`core_settings`（预留；主题目前存在 localStorage，每台设备各自设定）、`core_push_devices`（推送 token，不进备份，见 `src/core/push.ts`、[`docs/PUSH.md`](docs/PUSH.md)）。
 
 ## 数据结构摘要（完整定义见 `src/schema/`）
 
@@ -82,6 +82,9 @@ firestore.rules  firestore.indexes.json  firebase.json
 - `assets_snapshots/{YYYY-MM}`：`month, totalMyrCents, usdMyrE4, lines{accountId: {name,kind,currency,balanceCents,myrCents}}`。余额或汇率变动时自动覆盖当月快照（画每月趋势）
 - `assets_settings/default`：`usdMyrE4`（1 USD = ? RM ×10000）`, fxMode: auto|manual, fxAt`。自动模式每 6 小时从 frankfurter.app（备用 open.er-api.com）抓一次
 - `study_settings/default`：`githubLogin`（默认 wuongzize）`, weeklyGoalDays`（默认 5）。提交数据**不存 Firestore**：每 30 分钟从 GitHub 抓一次、缓存在 localStorage。来源：贡献图 `github-contributions-api.jogruber.de`（第三方，同个人主页绿格子，含已公开的私有贡献数）+ GitHub 提交搜索 API（最近提交，只有公开仓库；贡献图失败时用它算热力图）
+- `study_plans/{id}`：`name, weeklyGoal`（每周一到周日完成几课，默认 4）`, lessons[{code, title, doneDate|null, doneAt|null}], order, archived`。默认计划 id `linux`（L1–L12）。进度规则在 `study/plan.ts`：目标 4 时应完成 周一二 1、周三四 2、周五六 3、周日 4（其它目标按比例进位）
+- `core_push_devices/{deviceId}`：`token`（FCM）`, topics: ['study-daily'], label, lastSentAt|null, lastSentDate|null`。deviceId 存本机 localStorage
+- **推送**：Spark 方案没有 Cloud Functions → GitHub Action `study-push.yml` 每天 18:05 SGT 启动、等到 18:30 跑 `scripts/study-push.ts`（firebase-admin，secret `FIREBASE_SERVICE_ACCOUNT`）经 FCM 发 data 消息；`public/push-sw.js`（由 workbox `importScripts` 载入）显示通知。之后 todo 提醒也可走同一条路
 - `todo_projects`：`name, color, order, archived`。默认：学业 `proj-study`、LI `proj-li`、游戏 `proj-games`、学习计划 `proj-plan`
 
 备份文件格式：`{ format: 'my-hub-backup', formatVersion: 1, exportedAt, schemaVersions, collections: { <集合>: [{ id, ...data }] } }`。

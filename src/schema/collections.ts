@@ -5,12 +5,14 @@
  */
 export const COLLECTIONS = {
   coreSettings: 'core_settings',
+  corePushDevices: 'core_push_devices',
   assetsAccounts: 'assets_accounts',
   assetsSnapshots: 'assets_snapshots',
   assetsSettings: 'assets_settings',
   financeTransactions: 'finance_transactions',
   financeCategories: 'finance_categories',
   financeBudgets: 'finance_budgets',
+  studyPlans: 'study_plans',
   studySettings: 'study_settings',
   todoTasks: 'todo_tasks',
   todoProjects: 'todo_projects',

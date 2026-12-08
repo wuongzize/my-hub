@@ -17,7 +17,7 @@ export default defineConfig({
       manifest: {
         name: 'my-hub',
         short_name: 'my-hub',
-        description: '个人管理：记账、待办',
+        description: '个人管理：记账、待办、学习',
         lang: 'zh-CN',
         theme_color: '#f4efe2',
         background_color: '#f4efe2',
@@ -32,6 +32,8 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+        // 推送通知的处理（public/push-sw.js）
+        importScripts: ['push-sw.js'],
         navigateFallback: 'index.html',
         // Firebase 自己处理离线数据，不缓存它的请求
         navigateFallbackDenylist: [/^\/__/],
