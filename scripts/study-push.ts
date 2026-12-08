@@ -26,11 +26,17 @@ const DRY = process.env.DRY_RUN === 'true' || EMULATOR
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
 /** 早到就等到 SEND_AT（最多等 60 分钟） */
-async function waitUntilSendTime() {
-  if (!/^\d{2}:\d{2}$/.test(SEND_AT)) return
+function sendTime(): Date | null {
+  if (!/^\d{2}:\d{2}$/.test(SEND_AT)) return null
   const [h, m] = SEND_AT.split(':').map(Number)
   const target = new Date()
   target.setHours(h, m, 0, 0)
+  return target
+}
+
+async function waitUntilSendTime() {
+  const target = sendTime()
+  if (!target) return
   const ms = target.getTime() - Date.now()
   if (ms > 0 && ms <= 60 * 60 * 1000) {
     console.log(`等到 ${SEND_AT} 再发（${Math.round(ms / 1000)} 秒）`)
@@ -74,7 +80,9 @@ async function main() {
     const msg = reminderMessage(plan, today)
     console.log(`${uid}: 「${msg.title}」 ${msg.body.replace('\n', ' / ')}`)
 
-    const targets = devices.filter((d) => FORCE || d.lastSentDate !== today)
+    // 避免定时任务重复发：今天在发送时间（前 30 分钟起）之后已发过就跳过；白天手动测试发的不算
+    const since = (sendTime()?.getTime() ?? 0) - 30 * 60 * 1000
+    const targets = devices.filter((d) => FORCE || !(d.lastSentDate === today && (d.lastSentAt ?? 0) >= since))
     if (targets.length < devices.length) console.log(`  ${devices.length - targets.length} 台设备今天已发过，跳过`)
     if (!targets.length) continue
     if (DRY) {
