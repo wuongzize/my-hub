@@ -61,6 +61,15 @@ async function main() {
   const db = getFirestore(app)
   const messaging = getMessaging(app)
 
+  // GitHub 定时任务偶尔会晚好几个小时：超过发送时间 3 小时（或早于 1 小时）就不发，免得半夜/清晨吵人
+  const target = sendTime()
+  if (target && !FORCE) {
+    const diff = Date.now() - target.getTime()
+    if (diff > 3 * 3600 * 1000 || diff < -3600 * 1000) {
+      console.log(`::notice::现在 ${new Date().toTimeString().slice(0, 5)}，离 ${SEND_AT} 太远（GitHub 定时任务延迟），这次不发`)
+      return
+    }
+  }
   await waitUntilSendTime()
   const today = todayStr()
   let sent = 0
